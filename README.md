@@ -2,7 +2,7 @@
 
 ## 📌 Contextualização
 
-Este repositório faz parte do projeto acadêmico **Playlist Generator**, desenvolvido como parte da disciplina de Projeto Integrador V do curso de Engenharia de Software da PUC Minas.\
+Este repositório faz parte do projeto acadêmico **Playlist Generator**, desenvolvido como parte da disciplina de Projeto Integrador V do curso de Engenharia de Software da PUC Campinas.\
 O objetivo da aplicação é **gerar playlists personalizadas com base no humor do usuário**, utilizando técnicas de Inteligência Artificial para análise e classificação emocional.
 
 Este repositório **contempla exclusivamente a aplicação Front-End**, desenvolvida em **React.js** com foco em responsividade, experiência do usuário e integração com o backend via API REST.
