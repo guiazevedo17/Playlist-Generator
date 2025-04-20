@@ -51,7 +51,25 @@ npm install
 npm run dev
 ```
 
-A aplicação estará disponível normalmente em: `http://localhost:5173`
+A aplicação estará disponível em: `http://localhost:5173`
+
+---
+
+### 📁 Estrutura de Pastas
+
+Abaixo estão descritas as principais pastas do projeto e suas respectivas finalidades, visando padronizar e facilitar a colaboração entre os membros da equipe:
+
+| Pasta        | Finalidade                                                                 |
+|--------------|----------------------------------------------------------------------------|
+| `components/`| Componentes reutilizáveis de interface, como botões, cards e menus        |
+| `pages/`     | Telas completas da aplicação, como Login, Quiz e Histórico                |
+| `context/`   | Contextos React utilizados para gerenciamento de estado global            |
+| `services/`  | Lógicas de comunicação com APIs e serviços externos                       |
+| `routes/`    | Configurações e componentes de controle de rotas (públicas e privadas)     |
+| `styles/`    | Arquivos de estilização global ou específica (Tailwind, CSS, etc)         |
+
+> 💡 Algumas pastas podem estar inicialmente vazias e conter apenas um `.gitkeep` para garantir seu versionamento.
+
 
 ---
 
