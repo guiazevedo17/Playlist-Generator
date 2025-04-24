@@ -62,4 +62,9 @@ main {
   flex: 1;
   padding: 2rem;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-self: start;
+  gap: 24px;
 }

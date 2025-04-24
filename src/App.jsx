@@ -11,11 +11,8 @@ function App() {
   return (
     <>
       <MainLayout>
-        <Button onClick={() => console.log("Clicado!")} isPrimary={true}>
-          Clique aqui
-        </Button>
-        <Input style="form" placeholder="Data de nascimento" type="phone" />
-        <WelcomeCard />
+        <Input style="prompt" placeholder="Digite seu prompt aqui..." type="text" />
+        <Button onClick={() => console.log("Clicado!")} isPrimary={true}>Enviar</Button>
       </MainLayout>
     </>
   );

@@ -21,8 +21,8 @@
   
   .input.prompt {
     color: #fff;
-    background-color: #385196;
-    border: 2px solid #543109;
+    background-color: #363840;
+    border: 2px solid rgba(204, 204, 204, 0.5);
     font-weight: 500;
   }
   
