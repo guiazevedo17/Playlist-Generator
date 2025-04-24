@@ -3,6 +3,7 @@ import React from 'react';
 import './App.css';
 import Button from './components/Button';
 import Input from './components/Input';
+import WelcomeCard from './components/WelcomeCard';
 
 function App() {
   return (
@@ -11,7 +12,7 @@ function App() {
         Clique aqui
       </Button>
       <Input style="form" placeholder="Data de nascimento" type="phone" />
-      
+      <WelcomeCard />
     </>
   );
 }
