@@ -1,14 +1,17 @@
-import "./App.css";
-
-import Button from "./components/Button"; // Importando o componente Button
+// src/App.jsx
+import React from 'react';
+import './App.css';
+import Button from './components/Button';
+import Input from './components/Input';
 
 function App() {
-
   return (
     <>
-      <Button onClick={() => console.log("Clicado!")} isPrimary={false}>
+      <Button onClick={() => console.log('Clicado!')} isPrimary={true}>
         Clique aqui
       </Button>
+      <Input style="form" placeholder="Data de nascimento" type="phone" />
+      
     </>
   );
 }

@@ -1,0 +1,28 @@
+.input {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  
+  .input:focus {
+    border-color: #3b82f6; /* Azul padrão para foco */
+  }
+  
+  .input.form {
+    color: black;
+    background-color: #fff;
+    border: 1px solid #ddd;
+  }
+  
+  .input.prompt {
+    color: #fff;
+    background-color: #385196;
+    border: 2px solid #543109;
+    font-weight: 500;
+  }
+  
