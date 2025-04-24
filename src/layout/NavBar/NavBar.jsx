@@ -1,6 +1,6 @@
 import React from 'react';
 import './NavBar.css';
-import Button from '../../components/Button/Button';
+import Button from '../../components/Button';
 
 const NavBar = () => {
   return (
@@ -11,8 +11,8 @@ const NavBar = () => {
           <span className="project-name">Nome do Projeto</span>
         </div>
         <div className="navbar-buttons">
-          <Button primary={true} text="Entrar" />
-          <Button primary={false} text="Cadastrar" />
+          <Button isPrimary={true}>Entrar</Button>
+          <Button isPrimary={false}>Cadastrar</Button>
         </div>
       </div>
     </header>
