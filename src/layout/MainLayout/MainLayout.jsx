@@ -1,14 +1,12 @@
-import React from 'react';
-import Header from '../Header';
+import React from "react";
+import Header from "../Header";
+import { Outlet } from "react-router-dom";
 
-const MainLayout = ({ children }) => {
+const MainLayout = () => {
   return (
     <>
       <Header />
-      <main style={{ padding: '1rem' }}>
-        {children}
-      </main>
-      {/* Futuro: <Footer /> */}
+      <main style={{ padding: "1rem" }}><Outlet /></main>
     </>
   );
 };

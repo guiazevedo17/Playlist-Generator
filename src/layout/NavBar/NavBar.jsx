@@ -1,8 +1,11 @@
 import React from 'react';
 import './NavBar.css';
 import Button from '../../components/Button';
+import { useNavigation } from '../../hooks/useNavigation';
 
 const NavBar = () => {
+  const { navigateToLogin, navigateToCreateAccount } = useNavigation();
+
   return (
     <header className="navbar">
       <div className="navbar-container">
@@ -11,8 +14,8 @@ const NavBar = () => {
           <span className="project-name">Nome do Projeto</span>
         </div>
         <div className="navbar-buttons">
-          <Button isPrimary={true}>Entrar</Button>
-          <Button isPrimary={false}>Cadastrar</Button>
+          <Button onClick={navigateToLogin} isPrimary={true}>Entrar</Button>
+          <Button onClick={navigateToCreateAccount} isPrimary={false}>Cadastrar</Button>
         </div>
       </div>
     </header>
