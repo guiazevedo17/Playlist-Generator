@@ -1,0 +1,11 @@
+const BASE_URL = import.meta.env.VITE_API_URL;
+
+const ENDPOINTS = {
+  LOGIN: '/login',
+  REGISTER: '/register',
+  PROMPT: '/prompt'
+};
+
+export const getLoginEndpoint = () => `${BASE_URL}${ENDPOINTS.LOGIN}`;
+export const getRegisterEndpoint = () => `${BASE_URL}${ENDPOINTS.REGISTER}`;
+export const getPromptEndpoint = () => `${BASE_URL}${ENDPOINTS.PROMPT}`;
