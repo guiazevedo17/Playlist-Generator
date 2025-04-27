@@ -10,7 +10,7 @@ const NavBar = () => {
     <header className="navbar">
       <div className="navbar-container">
         <div className="logo">
-          <img src="/path/to/logo.png" alt="Logo do Projeto" className="logo-img" />
+          <img src="src/assets/vinyl.svg" alt="Logo do Projeto" className="logo-img" />
           <span className="project-name">Nome do Projeto</span>
         </div>
         <div className="navbar-buttons">

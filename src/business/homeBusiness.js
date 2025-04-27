@@ -1,6 +1,7 @@
 import { sendPrompt } from "../services/aiService";
 
 export const handleSendPrompt = (promptText) => {
-  console.log(promptText);
-  return sendPrompt({ prompt: promptText });
+  const message = { mensagem: promptText }
+  console.log(message);
+  return sendPrompt(message);
 };
