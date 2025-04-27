@@ -18,6 +18,16 @@ const Input = ({ style = 'form', placeholder = '', type = 'text', ...rest }) => 
     );
   }
 
+  if (style === 'prompt') {
+    return (
+      <textarea
+        placeholder={placeholder}
+        className={inputClass}
+        {...rest}
+      />
+    );
+  }
+
   return (
     <input
       type={type}

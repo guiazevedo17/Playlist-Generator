@@ -1,0 +1,13 @@
+/* div {
+
+} */
+
+.input.prompt {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 15%;
+    line-height: normal;
+    text-align: left;
+    vertical-align: top;
+}

@@ -1,11 +1,17 @@
-import React from "react";
+import React from 'react';
+import Input from '../../components/Input';
+import Button from '../../components/Button';
 
 function CreateAccount() {
   return (
-    <div>
+    <>
       <h1>Create Account</h1>
       <p>Crie sua conta para salvar playlists personalizadas.</p>
-    </div>
+
+      <Input placeholder="Email" type="email" />
+      <Input placeholder="Senha" type="password" />
+      <Button>Criar Conta</Button>
+    </>
   );
 }
 
