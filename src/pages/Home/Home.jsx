@@ -1,26 +1,31 @@
+// src/pages/Home/Home.jsx
 import React, { useState } from "react";
 import Input from "../../components/Input/";
 import Button from "../../components/Button";
-import { handleSendPrompt } from "../../business/homeBusiness";
+import Chat from "../../components/Chat";
 import "./Home.css";
+import { processPromptStream } from "../../business/homeBusiness";
 
 function Home() {
   const [promptText, setPromptText] = useState("");
+  const [chatMessages, setChatMessages] = useState([]);
   const [error, setError] = useState(null);
 
   const handleSubmit = async () => {
     try {
-      const response = await handleSendPrompt(promptText);
-      console.log(response); // Aqui você pode processar a resposta como quiser
+      setPromptText("");
+      await processPromptStream({ promptText, setChatMessages });
     } catch (err) {
-      setError(err.message || "Erro ao enviar o prompt");
+      console.error(err);
+      setError("Erro ao enviar o prompt");
     }
   };
 
   return (
-    <div>
-      <h1>Home</h1>
-      <p>Gerar playlists a partir de uma conversa!</p>
+    <div className="container">
+      <div className="chat-wrapper">
+        <Chat messages={chatMessages} />
+      </div>
 
       <Input
         style="prompt"
@@ -30,9 +35,9 @@ function Home() {
         onChange={(e) => setPromptText(e.target.value)}
       />
 
-      {error && <p style={{ color: "red" }}>{error}</p>} {/* Exibe erro se houver */}
+      {error && <p style={{ color: "red" }}>{error}</p>}
 
-      <Button className="btn-send-prompt" onClick={handleSubmit}>
+      <Button onClick={handleSubmit} className="btn-send-prompt">
         <img src="src/assets/arrow_up.svg" alt="" />
       </Button>
     </div>
