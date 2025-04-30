@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import { handleRegister } from "../../business/authBusiness";  // Função de lógica de negócio
-import Input from "../../components/Input";  // Seu componente de input
-import Button from "../../components/Button";  // Seu componente de botão
+import { handleRegister } from "../../business/authBusiness"; // Função de lógica de negócio
+import Input from "../../components/Input"; // Seu componente de input
+import Button from "../../components/Button"; // Seu componente de botão
 
 function CreateAccount() {
   // Estado para armazenar os valores dos inputs
@@ -12,9 +12,13 @@ function CreateAccount() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      // Chama a função de lógica de negócio para o registro
+      console.log("Tentando criar conta com:\n* " + email +"\n* "+ password);
+      if (!email || !password) {
+        throw new Error("Email e senha são obrigatórios");
+      }
+
       const response = await handleRegister(email, password);
-      console.log(response);  // Aqui você pode redirecionar ou mostrar um feedback
+      console.log(response);
     } catch (err) {
       setError(err.message || "Erro ao criar conta");
     }
@@ -24,7 +28,7 @@ function CreateAccount() {
     <div>
       <h1>Create Account</h1>
       <p>Crie sua conta para salvar playlists personalizadas.</p>
-      
+
       <form onSubmit={handleSubmit}>
         <Input
           type="email"
@@ -38,9 +42,7 @@ function CreateAccount() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-        
-        {error && <p style={{ color: "red" }}>{error}</p>}  {/* Exibe o erro caso aconteça */}
-
+        {error && <p style={{ color: "red", width: "100%" }}>{error}</p>}{" "}
         <Button type="submit">Criar Conta</Button>
       </form>
     </div>

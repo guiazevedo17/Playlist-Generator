@@ -35,7 +35,7 @@ function Home() {
         onChange={(e) => setPromptText(e.target.value)}
       />
 
-      {error && <p style={{ color: "red" }}>{error}</p>}
+      {error && <p style={{ color: "red", width: "100%" }}>{error}</p>}
 
       <Button onClick={handleSubmit} className="btn-send-prompt">
         <img src="src/assets/arrow_up.svg" alt="" />

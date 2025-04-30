@@ -7,7 +7,7 @@ const FormAccountLayout = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="form-account-layout">
+    <>
       <header className="form-account-header" onClick={() => navigate("/")}>
         <img
           src="src/assets/vinyl.svg"
@@ -20,7 +20,7 @@ const FormAccountLayout = () => {
       <main className="form-account-content">
         <Outlet />
       </main>
-    </div>
+    </>
   );
 };
 
