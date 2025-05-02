@@ -14,7 +14,7 @@ const FormAccountLayout = () => {
           alt="Logo do Projeto"
           className="logo-img"
         />
-        <span className="project-name">Nome do Projeto</span>
+        <span className="project-name">Juke</span>
       </header>
 
       <main className="form-account-content">

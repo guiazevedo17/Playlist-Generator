@@ -11,7 +11,7 @@ const NavBar = () => {
       <div className="navbar-container">
         <div className="logo">
           <img src="src/assets/vinyl.svg" alt="Logo do Projeto" className="logo-img" />
-          <span className="project-name">Nome do Projeto</span>
+          <span className="project-name">Juke</span>
         </div>
         <div className="navbar-buttons">
           <Button onClick={navigateToLogin} isPrimary={true}>Entrar</Button>

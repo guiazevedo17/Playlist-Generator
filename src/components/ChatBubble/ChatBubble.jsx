@@ -4,7 +4,14 @@ import "./ChatBubble.css";
 function ChatBubble({ text, sender }) {
   return (
     <div className={`chat-bubble ${sender}`}>
-      <p>{text}</p>
+      <p>
+        {text.split("\n").map((line, index) => (
+          <React.Fragment key={index}>
+            {line}
+            <br />
+          </React.Fragment>
+        ))}
+      </p>
     </div>
   );
 }

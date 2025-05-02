@@ -6,7 +6,10 @@
   align-items: center;
   padding: 1rem 2rem;
   box-sizing: border-box;
-  margin-top: 1px;
+}
+
+.form-account-header > *:hover {
+  cursor: pointer;
 }
 
 .form-account-header >.logo-img {

@@ -9,26 +9,21 @@
     transition: border-color 0.2s;
   }
   
-  .input:focus {
-    border-color: #3b82f6; /* Azul padrão para foco */
-  }
-  
   .input.form {
-    color: black;
-    background-color: #fff;
-    border: 1px solid #ddd;
+    color: var(--color-text-secondary);
+    background-color: #FFFFFF;
   }
   
   .input.prompt {
-    color: #fff;
-    background-color: #363840;
-    border: 2px solid rgba(204, 204, 204, 0.5);
-    font-weight: 500;
+    color: #FFFFFF;
+    background-color: var(--color-assistant);
+    border: none;
+    font-weight: var(--font-weight-medium);
     height: 150px;
     resize: none;
     vertical-align: top;
     text-align: left;
-    padding: 8px;
+    padding: var(--spacing-md);
     box-sizing: border-box;
   }
   

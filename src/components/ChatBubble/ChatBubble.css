@@ -1,19 +1,20 @@
 .chat-bubble {
     max-width: 60%;
-    padding: 10px;
-    margin: 8px;
-    border-radius: 10px;
+    padding: var(--spacing-sm) var(--spacing-xl);
+    border-radius: var(--spacing-xl);
     word-wrap: break-word;
-    color: black;
+    color: #FFFFFF;
+    font-size: var(--font-text-size);
+    font-weight: var(--font-weight-regular);
+    text-align: left;
   }
   
   .chat-bubble.user {
-    background-color: #daf1ff;
+    background-color: var(--color-assistant);
     align-self: flex-end;
   }
   
   .chat-bubble.ai {
-    background-color: #f0f0f0;
     align-self: flex-start;
   }
   
