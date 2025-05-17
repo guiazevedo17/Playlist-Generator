@@ -1,17 +1,42 @@
 .container {
-  min-width: 200px;
-  max-width: 90%;
-  margin: 0 auto;
+  width: 100%;
   height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.container > div {
+  min-width: 200px;
+  width: 80%;
+  margin: 0 auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-intro {
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+}
+
+.home-chat {
   justify-content: space-between;
   gap: 24px;
+  flex: 1;
 }
 
 .chat-wrapper {
   flex: 1;
-  overflow: hidden;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
+}
+
+.chat-input {
+  position: relative;
+  width: 100%;
+  margin-top: 16px;
 }
 
 .input.prompt {
@@ -21,17 +46,16 @@
   vertical-align: top;
 }
 
-div > button.btn-send-prompt {
+.btn-send-prompt {
   position: absolute;
-  bottom: 8px;
-  right: 8px;
+  bottom: 10px;
+  right: 10px;
   padding: var(--circle-sm);
   width: 20px !important;
   height: 40px !important;
   border-radius: 100% !important;
   text-align: center;
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
 }

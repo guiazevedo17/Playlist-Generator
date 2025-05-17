@@ -1,5 +1,8 @@
 // src/pages/Home/Home.jsx
+
 import React, { useState } from "react";
+// eslint-disable-next-line no-unused-vars
+import { motion, AnimatePresence } from "framer-motion";
 import Input from "../../components/Input/";
 import Button from "../../components/Button";
 import Chat from "../../components/Chat";
@@ -10,6 +13,8 @@ function Home() {
   const [promptText, setPromptText] = useState("");
   const [chatMessages, setChatMessages] = useState([]);
   const [error, setError] = useState(null);
+
+  const hasStarted = chatMessages.length > 0;
 
   const handleSubmit = async () => {
     try {
@@ -23,23 +28,69 @@ function Home() {
 
   return (
     <div className="container">
-      <div className="chat-wrapper">
-        <Chat messages={chatMessages} />
-      </div>
+      <AnimatePresence mode="wait">
+        {!hasStarted ? (
+          <motion.div
+            key="intro"
+            className="home-intro"
+            initial={{ opacity: 0, y: -30 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <motion.h1
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4 }}
+            >
+              Qual a Playlist de Hoje?
+            </motion.h1>
 
-      <Input
-        style="prompt"
-        placeholder="Digite algo aqui..."
-        type="text"
-        value={promptText}
-        onChange={(e) => setPromptText(e.target.value)}
-      />
+            <motion.div layoutId="chat-input" className="chat-input">
+              <Input
+                style="prompt"
+                placeholder="Digite algo aqui..."
+                type="text"
+                value={promptText}
+                onChange={(e) => setPromptText(e.target.value)}
+              />
+              <Button onClick={handleSubmit} className="btn-send-prompt">
+                <img src="src/assets/arrow_up.svg" alt="Enviar" />
+              </Button>
+            </motion.div>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="chat"
+            className="home-chat"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="chat-wrapper">
+              <Chat messages={chatMessages} />
+            </div>
 
-      {error && <p style={{ color: "red", width: "100%" }}>{error}</p>}
+            {error && <p className="error">{error}</p>}
 
-      <Button onClick={handleSubmit} className="btn-send-prompt">
-        <img src="src/assets/arrow_up.svg" alt="" />
-      </Button>
+            {/* Input desliza para posição inferior */}
+            <motion.div layoutId="chat-input" className="chat-input">
+              <Input
+                style="prompt"
+                placeholder="Digite algo aqui..."
+                type="text"
+                value={promptText}
+                onChange={(e) => setPromptText(e.target.value)}
+              />
+              <Button onClick={handleSubmit} className="btn-send-prompt">
+                <img src="src/assets/arrow_up.svg" alt="Enviar" />
+              </Button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
