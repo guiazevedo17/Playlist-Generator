@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 import Login from "../pages/Login";
 import CreateAccount from "../pages/CreateAccount";
-import Home from "../pages/Home";
+import WelcomeFlowController from "../flows/WelcomeFlowController";
 
 import MainLayout from "../layouts/MainLayout";
 import FormAccountLayout from "../layouts/FormAccountLayout";
@@ -14,7 +14,7 @@ function AppRoutes() {
       <Routes>
         {/* Rotas protegidas / principais */}
         <Route path="/" element={<MainLayout />}>
-          <Route index element={<Home />} />
+          <Route index element={<WelcomeFlowController />} />
         </Route>
 
         {/* Rotas de autenticação */}

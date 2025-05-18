@@ -153,6 +153,35 @@ refactor(utils): extract playlist parser into helper function
 
 ---
 
+# 📦 Organização de Fluxos (Flows)
+Para controlar comportamentos específicos de UI que envolvem decisões, animações e transições — como o fluxo inicial de boas-vindas — utilizamos componentes especiais chamados **Flows**.
+
+## 📂 Onde ficam?
+Os fluxos são armazenados em:
+
+```bash
+src/flows/
+```
+\
+**🎯 Exemplo: WelcomeFlowController**
+Esse componente é responsável por:
+- Controlar a exibição do WelcomeCard quando o usuário entra no app.
+- Decidir se o usuário deve ir para login, cadastro ou seguir sem autenticação.
+- Transicionar suavemente para a tela principal (Home) com animações e escurecimento do fundo (overlay).
+
+## 💡 Por que isolar esse tipo de lógica?
+| Vantagem	| Descrição |
+| ------ |------|
+| Responsabilidade única | Evita poluir telas principais com decisões de fluxo
+| Reutilização e teste | O fluxo pode ser testado e reutilizado de forma independente |
+| Estilos dedicados | Cada fluxo pode ter um CSS próprio para animações e overlays |
+| Escalabilidade futura | Permite adicionar novos fluxos como onboarding, tutoriais, upgrades etc.| 
+| Clareza arquitetural | Mantém a aplicação modular, organizada e mais fácil de dar manutenção |
+
+> O WelcomeFlowController.css controla especificamente estilos como desfoque do fundo (overlay), transições do card, e responsividade do fluxo de entrada.
+
+---
+
 Seguindo esses padrões, mantemos um fluxo de desenvolvimento mais limpo, escalável e fácil de colaborar. ✨
 
 ---
