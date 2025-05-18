@@ -1,25 +1,25 @@
 import React from "react";
-import { Outlet } from "react-router-dom";
-import "./FormAccountLayout.css";
-import { useNavigate } from "react-router-dom";
+import { Outlet, useNavigate } from "react-router-dom";
+import "../../styles/base/colors.css";
+import "../../styles/form-pages.css";
+import PlayGen from "../../assets/PlayGen.svg";
 
 const FormAccountLayout = () => {
   const navigate = useNavigate();
 
   return (
     <>
-      <header className="form-account-header" onClick={() => navigate("/")}>
+      <header className="form-header">
         <img
-          src="src/assets/vinyl.svg"
-          alt="Logo do Projeto"
-          className="logo-img"
+          src={PlayGen}
+          alt="PlayGen Logo"
+          className="logo"
+          onClick={() => navigate("/")}
         />
-        <span className="project-name">Juke</span>
       </header>
-
-      <main className="form-account-content">
+      <div className="form-container">
         <Outlet />
-      </main>
+      </div>
     </>
   );
 };

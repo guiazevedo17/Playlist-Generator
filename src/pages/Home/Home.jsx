@@ -1,10 +1,10 @@
-// src/pages/Home/Home.jsx
 import React, { useState } from "react";
-import Input from "../../components/Input/";
-import Button from "../../components/Button";
-import Chat from "../../components/Chat";
+import Input from "../../components/Input/Input";
+import Button from "../../components/Button/Button";
+import Chat from "../../components/Chat/Chat";
 import "./Home.css";
 import { processPromptStream } from "../../business/homeBusiness";
+import ArrowUpIcon from "../../assets/arrow_up.svg";
 
 function Home() {
   const [promptText, setPromptText] = useState("");
@@ -38,7 +38,7 @@ function Home() {
       {error && <p style={{ color: "red", width: "100%" }}>{error}</p>}
 
       <Button onClick={handleSubmit} className="btn-send-prompt">
-        <img src="src/assets/arrow_up.svg" alt="" />
+        <img src={ArrowUpIcon} alt="Enviar" />
       </Button>
     </div>
   );

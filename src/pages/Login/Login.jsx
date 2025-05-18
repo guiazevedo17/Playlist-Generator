@@ -1,51 +1,30 @@
-import React, { useState } from "react";
-import Input from "../../components/Input";
-import Button from "../../components/Button";
-import { handleLogin } from "../../business/authBusiness";
+import React from "react";
+import { Link } from "react-router-dom";
+import GoogleIcon from "../../assets/google.svg";
 
-function Login() {
-  // Estado para armazenar os valores dos inputs
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState(null);
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      console.log("Tentando fazer login com:\n* " + email +"\n* "+ password);
-      if (!email || !password) {
-        throw new Error("Email e senha são obrigatórios");
-      }
-      const response = await handleLogin(email, password);
-      console.log(response);
-    } catch (err) {
-      setError(err.message || "Erro ao fazer login");
-    }
-  };
-
+export default function Login() {
   return (
-    <div>
-      <h1>Login</h1>
-      <p>Entre com seu email e senha ou use sua conta Google.</p>
+    <>
+      <h1>Legal que veio curtir com a gente novamente</h1>
 
-      <form onSubmit={handleSubmit}>
-        <Input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-        <Input
-          type="password"
-          placeholder="Senha"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-        {error && <p style={{ color: "red", width: "100%" }}>{error}</p>}{" "}
-        <Button type="submit">Entrar</Button>
-      </form>
-    </div>
+      <input type="email" placeholder="Email" className="form-input" />
+      <input type="password" placeholder="Senha" className="form-input" />
+
+      <button className="form-button">Entrar</button>
+
+      <div className="form-footer">
+        Ainda não possui uma conta?
+        <Link to="/create-account">Cadastre-se</Link>
+      </div>
+
+      <div className="separator">
+        <hr /><span>ou</span><hr />
+      </div>
+
+      <button className="google-button">
+        Entrar com
+        <img src={GoogleIcon} alt="Google" />
+      </button>
+    </>
   );
 }
-
-export default Login;
