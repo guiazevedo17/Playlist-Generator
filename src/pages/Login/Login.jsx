@@ -12,7 +12,7 @@ function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      console.log("Tentando fazer login com:\n* " + email +"\n* "+ password);
+      console.log("Tentando fazer login com:\n* " + email + "\n* " + password);
       if (!email || !password) {
         throw new Error("Email e senha são obrigatórios");
       }
@@ -24,27 +24,40 @@ function Login() {
   };
 
   return (
-    <div>
-      <h1>Login</h1>
-      <p>Entre com seu email e senha ou use sua conta Google.</p>
+    <>
+      <h1>Legal que veio curtir com a gente novamente</h1>
 
-      <form onSubmit={handleSubmit}>
-        <Input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-        <Input
-          type="password"
-          placeholder="Senha"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-        {error && <p style={{ color: "red", width: "100%" }}>{error}</p>}{" "}
-        <Button type="submit">Entrar</Button>
-      </form>
-    </div>
+      <div>
+        <form onSubmit={handleSubmit}>
+          <Input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          <Input
+            type="password"
+            placeholder="Senha"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+          {error && <p style={{ color: "red", width: "100%" }}>{error}</p>}{" "}
+          <Button type="submit">Entrar</Button>
+        </form>
+
+        <p>
+          Ainda não possui uma conta? <a href="/create-account">Cadastre-se</a>
+        </p>
+
+        <div className="other-line">
+          <div className="line"></div>
+          <p>ou</p>
+          <div className="line"></div>
+        </div>
+
+        <Button isPrimary={false}>Continuar com <img src="src/assets/google.svg" alt="Google"/></Button>
+      </div>
+    </>
   );
 }
 

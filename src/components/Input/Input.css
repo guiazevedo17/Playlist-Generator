@@ -15,9 +15,9 @@
   }
   
   .input.prompt {
-    color: #FFFFFF;
+    color: var(--color-text-primary);
     background-color: var(--color-assistant);
-    border: none;
+    border: 2px solid rgb(90, 78, 67);
     font-weight: var(--font-weight-medium);
     height: 150px;
     resize: none;

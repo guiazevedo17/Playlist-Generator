@@ -12,7 +12,7 @@ function CreateAccount() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      console.log("Tentando criar conta com:\n* " + email +"\n* "+ password);
+      console.log("Tentando criar conta com:\n* " + email + "\n* " + password);
       if (!email || !password) {
         throw new Error("Email e senha são obrigatórios");
       }
@@ -25,27 +25,42 @@ function CreateAccount() {
   };
 
   return (
-    <div>
-      <h1>Create Account</h1>
-      <p>Crie sua conta para salvar playlists personalizadas.</p>
+    <>
+      <h1>Criar Conta</h1>
 
-      <form onSubmit={handleSubmit}>
-        <Input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-        <Input
-          type="password"
-          placeholder="Senha"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-        {error && <p style={{ color: "red", width: "100%" }}>{error}</p>}{" "}
-        <Button type="submit">Criar Conta</Button>
-      </form>
-    </div>
+      <div>
+        <form onSubmit={handleSubmit}>
+          <Input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          <Input
+            type="password"
+            placeholder="Senha"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+          {error && <p style={{ color: "red", width: "100%" }}>{error}</p>}{" "}
+          <Button type="submit">Entrar</Button>
+        </form>
+
+        <p>
+          Já possui uma conta? <a href="/login">Entrar</a>
+        </p>
+
+        <div className="other-line">
+          <div className="line"></div>
+          <p>ou</p>
+          <div className="line"></div>
+        </div>
+
+        <Button isPrimary={false}>
+          Continuar com <img src="src/assets/google.svg" alt="Google" />
+        </Button>
+      </div>
+    </>
   );
 }
 
