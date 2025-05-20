@@ -79,6 +79,11 @@
   color: var(--color-secondary-action);
 }
 
+.form-account-content > div > p > a:hover {
+  text-decoration: underline;
+  opacity: 0.8;
+}
+
 .form-account-content > div > .other-line {
   width: 100%;
   margin: 2.5rem 0;

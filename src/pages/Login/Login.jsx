@@ -1,13 +1,13 @@
 import React, { useState } from "react";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
-import { handleLogin } from "../../business/authBusiness";
+import { handleLogin, useHandleLoginWithGoogle } from "../../business/authBusiness";
 
 function Login() {
-  // Estado para armazenar os valores dos inputs
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
+  const loginWithGoogle = useHandleLoginWithGoogle();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -55,7 +55,7 @@ function Login() {
           <div className="line"></div>
         </div>
 
-        <Button isPrimary={false}>Continuar com <img src="src/assets/google.svg" alt="Google"/></Button>
+        <Button isPrimary={false} onClick={() => loginWithGoogle()}>Continuar com <img src="src/assets/google.svg" alt="Google"/></Button>
       </div>
     </>
   );

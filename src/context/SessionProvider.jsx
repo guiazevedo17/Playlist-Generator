@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
-import { SessionContext } from './SessionContext';
+import { useEffect, useState } from "react";
+import { SessionContext } from "./SessionContext";
+import { logout } from "../services/authService"
 
 export const SessionProvider = ({ children }) => {
   const [sessionType, setSessionType] = useState(null);
@@ -7,35 +8,37 @@ export const SessionProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const storedAuth = localStorage.getItem('authUser');
-    if (storedAuth) {
-      setSessionType('authenticated');
-      setUserData(JSON.parse(storedAuth));
-      return;
-    }
+    const initSession = () => {
+      const storedAuth = localStorage.getItem("authUser");
+      const guestSession = sessionStorage.getItem("guestSession");
+      if (storedAuth) {
+        setSessionType("authenticated");
+        setUserData(JSON.parse(storedAuth).user);
+      } else if (guestSession) {
+        setSessionType("guest");
+      }
 
-    const guestSession = sessionStorage.getItem('guestSession');
-    if (guestSession) {
-      setSessionType('guest');
-    }
+      setLoading(false);
+    };
 
-    setLoading(false);
+    initSession();
   }, []);
 
   const startGuestSession = () => {
-    sessionStorage.setItem('guestSession', 'true');
-    setSessionType('guest');
+    sessionStorage.setItem("guestSession", "true");
+    setSessionType("guest");
   };
 
   const startAuthenticatedSession = (userInfo) => {
-    localStorage.setItem('authUser', JSON.stringify(userInfo));
-    setSessionType('authenticated');
-    setUserData(userInfo);
+    sessionStorage.removeItem("guestSession");
+    localStorage.setItem("authUser", JSON.stringify(userInfo));
+    setSessionType("authenticated");
+    setUserData(userInfo.user);
   };
 
-  const logout = () => {
-    localStorage.removeItem('authUser');
-    sessionStorage.removeItem('guestSession');
+  const logoutUser = async () => {
+    await logout();
+    localStorage.removeItem("authUser");
     setSessionType(null);
     setUserData(null);
   };
@@ -44,13 +47,13 @@ export const SessionProvider = ({ children }) => {
     <SessionContext.Provider
       value={{
         sessionType,
-        isAuthenticated: sessionType === 'authenticated',
-        isGuest: sessionType === 'guest',
+        isAuthenticated: sessionType === "authenticated",
+        isGuest: sessionType === "guest",
         userData,
         startGuestSession,
         startAuthenticatedSession,
-        logout,
-        loading
+        logout: logoutUser,
+        loading,
       }}
     >
       {!loading && children}

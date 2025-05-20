@@ -1,13 +1,13 @@
 import React, { useState } from "react";
-import { handleRegister } from "../../business/authBusiness"; // Função de lógica de negócio
-import Input from "../../components/Input"; // Seu componente de input
-import Button from "../../components/Button"; // Seu componente de botão
+import Input from "../../components/Input"; 
+import Button from "../../components/Button"; 
+import { handleRegister, useHandleLoginWithGoogle } from "../../business/authBusiness"; 
 
 function CreateAccount() {
-  // Estado para armazenar os valores dos inputs
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
+  const loginWithGoogle = useHandleLoginWithGoogle();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -56,7 +56,7 @@ function CreateAccount() {
           <div className="line"></div>
         </div>
 
-        <Button isPrimary={false}>
+        <Button isPrimary={false} onClick={() => loginWithGoogle()}>
           Continuar com <img src="src/assets/google.svg" alt="Google" />
         </Button>
       </div>
