@@ -1,42 +1,94 @@
-import React from 'react';
-import './NavBar.css';
-import Button from '../../components/Button';
-import { useNavigation } from '../../hooks/useNavigation';
-import { useSession } from '../../hooks/useSession';
+import { useState, useRef, useEffect } from "react";
+import "./NavBar.css";
+import Button from "../../components/Button";
+import UserMenuDropdown from "../../components/UserMenuDropdown";
+import LogoutModal from "../../components/LogoutModal";
+import { useNavigation } from "../../hooks/useNavigation";
+import { useSession } from "../../hooks/useSession";
+import { AnimatePresence } from "framer-motion";
 
 const NavBar = () => {
   const { navigateToLogin, navigateToCreateAccount } = useNavigation();
-  // const { isAuthenticated, userData, logout } = useSession();
-  const { isAuthenticated, userData } = useSession();
+  const { isAuthenticated, userData, logout } = useSession();
 
-  const DEFAULT_AVATAR = `https://ui-avatars.com/api/?name=${encodeURIComponent(userData?.name || 'User')}&background=random`;
+  const DEFAULT_AVATAR = `https://ui-avatars.com/api/?name=${encodeURIComponent(
+    userData?.name || "User"
+  )}&background=random`;
+
+  const [showDropdown, setShowDropdown] = useState(false);
+  const [showModal, setShowModal] = useState(false);
+  const avatarRef = useRef(null);
+
+  const handleClickOutside = (event) => {
+    if (avatarRef.current && !avatarRef.current.contains(event.target)) {
+      setShowDropdown(false);
+    }
+  };
+
+  useEffect(() => {
+    if (showDropdown) {
+      document.addEventListener("mousedown", handleClickOutside);
+    } else {
+      document.removeEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [showDropdown]);
 
   return (
     <header className="navbar">
       <div className="navbar-container">
         <div className="logo">
-          <img src="src/assets/vinyl.svg" alt="Logo do Projeto" className="logo-img" />
+          <img
+            src="src/assets/vinyl.svg"
+            alt="Logo do Projeto"
+            className="logo-img"
+          />
           <span className="project-name">Juke</span>
         </div>
 
         {isAuthenticated && userData ? (
-          <div className="navbar-user">
+          <div className="navbar-user" ref={avatarRef}>
             <img
               src={userData.picture || DEFAULT_AVATAR}
-              alt={userData.name || 'Usuário'}
+              alt={userData.name || "Usuário"}
               loading="lazy"
               referrerPolicy="no-referrer"
               className="user-avatar"
+              onClick={() => setShowDropdown((prev) => !prev)}
             />
-            {/* <Button onClick={logout}/> */}
+            <AnimatePresence>
+              {showDropdown && (
+                <UserMenuDropdown
+                  onLogoutClick={() => {
+                    setShowDropdown(false);
+                    setShowModal(true);
+                  }}
+                />
+              )}
+            </AnimatePresence>
           </div>
         ) : (
           <div className="navbar-buttons">
-            <Button onClick={navigateToLogin} isPrimary={true}>Entrar</Button>
-            <Button onClick={navigateToCreateAccount} isPrimary={false}>Cadastrar</Button>
+            <Button onClick={navigateToLogin} isPrimary={true}>
+              Entrar
+            </Button>
+            <Button onClick={navigateToCreateAccount} isPrimary={false}>
+              Cadastrar
+            </Button>
           </div>
         )}
       </div>
+
+      {showModal && (
+        <LogoutModal
+          onCancel={() => setShowModal(false)}
+          onConfirm={() => {
+            logout();
+            setShowModal(false);
+          }}
+        />
+      )}
     </header>
   );
 };

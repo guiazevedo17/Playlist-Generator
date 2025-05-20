@@ -10,7 +10,7 @@ const FormAccountLayout = () => {
     <>
       <header className="form-account-header" onClick={() => navigate("/")}>
         <img
-          src="src/assets/vinyl.svg"
+          src="src/assets/dark_vinyl.svg"
           alt="Logo do Projeto"
           className="logo-img"
         />
