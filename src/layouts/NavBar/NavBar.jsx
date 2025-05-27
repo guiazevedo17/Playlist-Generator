@@ -6,10 +6,13 @@ import LogoutModal from "../../components/LogoutModal";
 import { useNavigation } from "../../hooks/useNavigation";
 import { useSession } from "../../hooks/useSession";
 import { AnimatePresence } from "framer-motion";
+import NewPlaylistButton from "../../components/NewPlaylistButton/NewPlaylistButton";
+import { usePlaylist } from "../../context/PlaylistContext";
 
 const NavBar = () => {
   const { navigateToLogin, navigateToCreateAccount } = useNavigation();
   const { isAuthenticated, userData, logout } = useSession();
+  const { startNewPlaylist } = usePlaylist();
 
   const DEFAULT_AVATAR = `https://ui-avatars.com/api/?name=${encodeURIComponent(
     userData?.name || "User"
@@ -39,6 +42,7 @@ const NavBar = () => {
     <header className="navbar">
       <div className="navbar-container">
         <div className="logo">
+          <NewPlaylistButton onClick={startNewPlaylist}/>
           <img
             src="src/assets/vinyl.svg"
             alt="Logo do Projeto"

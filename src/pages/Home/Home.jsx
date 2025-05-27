@@ -1,6 +1,4 @@
-// src/pages/Home/Home.jsx
-
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 // eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from "framer-motion";
 import Input from "../../components/Input/";
@@ -8,18 +6,25 @@ import Button from "../../components/Button";
 import Chat from "../../components/Chat";
 import "./Home.css";
 import { processPromptStream } from "../../business/homeBusiness";
+import { usePlaylist } from "../../context/PlaylistContext";
 
 function Home() {
   const [promptText, setPromptText] = useState("");
   const [chatMessages, setChatMessages] = useState([]);
   const [error, setError] = useState(null);
-
+  const { currentPlaylist, addMessageToPlaylist } = usePlaylist();
   const hasStarted = chatMessages.length > 0;
+
+  useEffect(() => {
+    if (currentPlaylist) {
+      setChatMessages(currentPlaylist.messages);
+    }
+  }, [currentPlaylist]);
 
   const handleSubmit = async () => {
     try {
       setPromptText("");
-      await processPromptStream({ promptText, setChatMessages });
+      await processPromptStream({ promptText, setChatMessages, addMessageToPlaylist });
     } catch (err) {
       console.error(err);
       setError("Erro ao enviar o prompt");

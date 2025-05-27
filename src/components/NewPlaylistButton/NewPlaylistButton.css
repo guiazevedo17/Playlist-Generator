@@ -1,0 +1,25 @@
+.new-playlist-btn {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  /* gap: 8px;
+  padding: 10px 16px;
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease; */
+}
+
+.new-playlist-btn > img {
+  width: 42px;
+  height: 42px;
+  margin-right: 16px;
+  /* stroke: 20px; */
+  /* margin-right: 8px; */
+}
+/* .new-playlist-btn:hover {
+  background-color: red;
+} */

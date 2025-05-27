@@ -1,12 +1,14 @@
 import { sendPromptStream } from "../services/aiService";
 
-export const processPromptStream = async ({ promptText, setChatMessages }) => {
+export const processPromptStream = async ({ promptText, setChatMessages, addMessageToPlaylist }) => {
   const userMessage = { text: promptText, sender: "user" };
   const aiMessage = { text: "", sender: "ai" };
 
   setChatMessages((prev) => [...prev, userMessage, aiMessage]);
 
-  const addTextWithDelay = (prevMessages, chunk) => {
+  if (addMessageToPlaylist) addMessageToPlaylist(userMessage);
+
+  const addTextWithDelay = (chunk) => {
     setChatMessages((prevMessages) => {
       const updated = [...prevMessages];
       const lastIndex = updated.length - 1;
@@ -22,16 +24,18 @@ export const processPromptStream = async ({ promptText, setChatMessages }) => {
     });
   };
 
-  const handleResponseChunk = (chunk) => {
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        addTextWithDelay([], chunk);
-        resolve();
-      }, 50); 
-    });
+  let fullAIText = "";
+
+  const handleResponseChunk = async (chunk) => {
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    fullAIText += chunk;
+    addTextWithDelay(chunk);
   };
 
-  await sendPromptStream({ mensagem: promptText }, async (chunk) => {
-    await handleResponseChunk(chunk);
-  });
+  await sendPromptStream({ mensagem: promptText }, handleResponseChunk);
+
+  // 🧠 Armazena mensagem final da IA
+  if (addMessageToPlaylist) {
+    addMessageToPlaylist({ text: fullAIText, sender: "ai" });
+  }
 };
