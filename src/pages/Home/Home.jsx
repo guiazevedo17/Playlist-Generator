@@ -16,10 +16,11 @@ function Home() {
   const hasStarted = chatMessages.length > 0;
 
   useEffect(() => {
-    if (currentPlaylist) {
-      setChatMessages(currentPlaylist.messages);
-    }
-  }, [currentPlaylist]);
+  if (currentPlaylist && currentPlaylist.messages.length > 0 && chatMessages.length === 0) {
+    setChatMessages(currentPlaylist.messages);
+  }
+}, [currentPlaylist, chatMessages.length]);
+
 
   const handleSubmit = async () => {
     try {
