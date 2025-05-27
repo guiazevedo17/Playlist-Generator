@@ -7,7 +7,7 @@ import { useNavigation } from "../../hooks/useNavigation";
 import { useSession } from "../../hooks/useSession";
 import { AnimatePresence } from "framer-motion";
 import NewPlaylistButton from "../../components/NewPlaylistButton/NewPlaylistButton";
-import { usePlaylist } from "../../context/PlaylistContext";
+import { usePlaylist } from "../../hooks/usePlaylist";
 
 const NavBar = () => {
   const { navigateToLogin, navigateToCreateAccount } = useNavigation();

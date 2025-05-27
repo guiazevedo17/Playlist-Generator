@@ -6,7 +6,7 @@ import Button from "../../components/Button";
 import Chat from "../../components/Chat";
 import "./Home.css";
 import { processPromptStream } from "../../business/homeBusiness";
-import { usePlaylist } from "../../context/PlaylistContext";
+import { usePlaylist } from "../../hooks/usePlaylist";
 
 function Home() {
   const [promptText, setPromptText] = useState("");
@@ -16,7 +16,14 @@ function Home() {
   const hasStarted = chatMessages.length > 0;
 
   useEffect(() => {
-  if (currentPlaylist && currentPlaylist.messages.length > 0 && chatMessages.length === 0) {
+  if (!currentPlaylist) {
+    setChatMessages([]);
+    return;
+  }
+
+  if (currentPlaylist.messages.length === 0) {
+    setChatMessages([]);
+  } else if (chatMessages.length === 0) {
     setChatMessages(currentPlaylist.messages);
   }
 }, [currentPlaylist, chatMessages.length]);
