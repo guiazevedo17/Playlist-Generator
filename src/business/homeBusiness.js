@@ -5,8 +5,8 @@ export const processPromptStream = async ({
   setChatMessages,
   addMessageToPlaylist,
 }) => {
-  const userMessage = { text: promptText, sender: "user" };
-  const aiMessage = { text: "", sender: "ai" };
+  const userMessage = { content: promptText, role: "user" };
+  const aiMessage = { content: "", role: "ai" };
 
   setChatMessages((prev) => [...prev, userMessage, aiMessage]);
   if (addMessageToPlaylist) addMessageToPlaylist(userMessage);
@@ -18,10 +18,10 @@ export const processPromptStream = async ({
       const updated = [...prevMessages];
       const lastIndex = updated.length - 1;
 
-      if (updated[lastIndex].sender === "ai") {
+      if (updated[lastIndex].role === "ai") {
         updated[lastIndex] = {
           ...updated[lastIndex],
-          text: updated[lastIndex].text + chunk,
+          content: updated[lastIndex].content + chunk,
         };
       }
 
@@ -42,6 +42,6 @@ export const processPromptStream = async ({
   await sendPromptStream({ mensagem: promptText }, handleResponseChunk);
 
   if (addMessageToPlaylist) {
-    addMessageToPlaylist({ text: fullAIText, sender: "ai" });
+    addMessageToPlaylist({ content: fullAIText, role: "ai" });
   }
 };

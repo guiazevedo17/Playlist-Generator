@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { PlaylistContext } from "./PlaylistContext";
 import { useSession } from "../hooks/useSession";
 import { v4 as uuidv4 } from "uuid";
+import { mockPlaylists } from "../data/mockPlaylists";
 
 export const PlaylistProvider = ({ children }) => {
   const { isAuthenticated, isGuest } = useSession();
@@ -27,9 +28,9 @@ export const PlaylistProvider = ({ children }) => {
     if (isAuthenticated) {
       // Para autenticados, pode carregar playlists do backend ou iniciar vazio
       // Por hora, cria um vazio
-      const first = createEmptyPlaylist();
-      setPlaylists([first]);
-      setActivePlaylistId(first.id);
+      // const first = createEmptyPlaylist();
+      setPlaylists(mockPlaylists);
+      setActivePlaylistId(mockPlaylists.length > 0 ? mockPlaylists[0].id : null);
     }
   }, [isGuest, isAuthenticated]);
 

@@ -1,25 +1,21 @@
 .new-playlist-btn {
+  width: 40px;
+  height: 40px;
   background-color: transparent;
   border: none;
   cursor: pointer;
-  /* gap: 8px;
-  padding: 10px 16px;
-  background-color: var(--color-primary);
-  color: var(--color-text-on-primary);
-  border: none;
-  border-radius: 8px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.2s ease; */
+  margin-right: 24px;
 }
 
 .new-playlist-btn > img {
-  width: 42px;
-  height: 42px;
-  margin-right: 16px;
-  /* stroke: 20px; */
-  /* margin-right: 8px; */
+  width: 100%;
+  height: 100%;
+  padding: 5px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  transition: all .2s ease-in-out;
 }
-/* .new-playlist-btn:hover {
-  background-color: red;
-} */
+
+.new-playlist-btn > img:hover {
+  background-color: var(--color-assistant);
+}

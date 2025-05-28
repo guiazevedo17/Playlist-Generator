@@ -1,5 +1,5 @@
-import { useState, useRef, useEffect } from "react";
 import "./NavBar.css";
+import { useState, useRef, useEffect } from "react";
 import Button from "../../components/Button";
 import UserMenuDropdown from "../../components/UserMenuDropdown";
 import LogoutModal from "../../components/LogoutModal";
@@ -8,8 +8,9 @@ import { useSession } from "../../hooks/useSession";
 import { AnimatePresence } from "framer-motion";
 import NewPlaylistButton from "../../components/NewPlaylistButton/NewPlaylistButton";
 import { usePlaylist } from "../../hooks/usePlaylist";
+import Sidebar from "../../components/Sidebar";
 
-const NavBar = () => {
+const NavBar = ({toggleSidebar}) => {
   const { navigateToLogin, navigateToCreateAccount } = useNavigation();
   const { isAuthenticated, userData, logout } = useSession();
   const { startNewPlaylist } = usePlaylist();
@@ -20,6 +21,8 @@ const NavBar = () => {
 
   const [showDropdown, setShowDropdown] = useState(false);
   const [showModal, setShowModal] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
   const avatarRef = useRef(null);
 
   const handleClickOutside = (event) => {
@@ -39,50 +42,67 @@ const NavBar = () => {
   }, [showDropdown]);
 
   return (
-    <header className="navbar">
-      <div className="navbar-container">
-        <div className="logo">
-          <NewPlaylistButton onClick={startNewPlaylist}/>
-          <img
-            src="src/assets/vinyl.svg"
-            alt="Logo do Projeto"
-            className="logo-img"
-          />
-          <span className="project-name">Juke</span>
-        </div>
-
-        {isAuthenticated && userData ? (
-          <div className="navbar-user" ref={avatarRef}>
+    <>
+      <header className="navbar">
+        <div className="navbar-container">
+          <div className="logo">
+            <button
+              className="sidebar-toggle-button"
+              onClick={toggleSidebar}
+            >
+              <img src="src/assets/sidebar.svg" alt="Sidebar" />
+            </button>
+            <NewPlaylistButton onClick={startNewPlaylist} />
             <img
-              src={userData.picture || DEFAULT_AVATAR}
-              alt={userData.name || "Usuário"}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              className="user-avatar"
-              onClick={() => setShowDropdown((prev) => !prev)}
+              src="src/assets/vinyl.svg"
+              alt="Logo do Projeto"
+              className="logo-img"
             />
-            <AnimatePresence>
-              {showDropdown && (
-                <UserMenuDropdown
-                  onLogoutClick={() => {
-                    setShowDropdown(false);
-                    setShowModal(true);
-                  }}
-                />
-              )}
-            </AnimatePresence>
+            <span className="project-name">Juke</span>
           </div>
-        ) : (
-          <div className="navbar-buttons">
-            <Button onClick={navigateToLogin} isPrimary={true}>
-              Entrar
-            </Button>
-            <Button onClick={navigateToCreateAccount} isPrimary={false}>
-              Cadastrar
-            </Button>
-          </div>
+
+          {isAuthenticated && userData ? (
+            <div className="navbar-user" ref={avatarRef}>
+              <img
+                src={userData.picture || DEFAULT_AVATAR}
+                alt={userData.name || "Usuário"}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                className="user-avatar"
+                onClick={() => setShowDropdown((prev) => !prev)}
+              />
+              <AnimatePresence>
+                {showDropdown && (
+                  <UserMenuDropdown
+                    onLogoutClick={() => {
+                      setShowDropdown(false);
+                      setShowModal(true);
+                    }}
+                  />
+                )}
+              </AnimatePresence>
+            </div>
+          ) : (
+            <div className="navbar-buttons">
+              <Button onClick={navigateToLogin} isPrimary={true}>
+                Entrar
+              </Button>
+              <Button onClick={navigateToCreateAccount} isPrimary={false}>
+                Cadastrar
+              </Button>
+            </div>
+          )}
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {isSidebarOpen && (
+          <Sidebar
+            key="sidebar"
+            onClose={() => setIsSidebarOpen(false)}
+          />
         )}
-      </div>
+      </AnimatePresence>
 
       {showModal && (
         <LogoutModal
@@ -93,7 +113,7 @@ const NavBar = () => {
           }}
         />
       )}
-    </header>
+    </>
   );
 };
 

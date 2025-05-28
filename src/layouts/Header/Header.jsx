@@ -2,10 +2,10 @@ import React from 'react';
 import NavBar from '../NavBar';
 import './Header.css';
 
-const Header = () => {
+const Header = ({toggleSidebar}) => {
   return (
     <header className="header">
-      <NavBar />
+      <NavBar toggleSidebar={toggleSidebar} />
     </header>
   );
 };

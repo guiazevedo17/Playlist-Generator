@@ -21,12 +21,8 @@ function Home() {
     return;
   }
 
-  if (currentPlaylist.messages.length === 0) {
-    setChatMessages([]);
-  } else if (chatMessages.length === 0) {
-    setChatMessages(currentPlaylist.messages);
-  }
-}, [currentPlaylist, chatMessages.length]);
+  setChatMessages(currentPlaylist.messages || []);
+}, [currentPlaylist]);
 
 
   const handleSubmit = async () => {

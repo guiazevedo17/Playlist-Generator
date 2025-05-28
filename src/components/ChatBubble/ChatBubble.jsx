@@ -1,11 +1,11 @@
 import React from "react";
 import "./ChatBubble.css";
 
-function ChatBubble({ text, sender }) {
+function ChatBubble({ content, role }) {
   return (
-    <div className={`chat-bubble ${sender}`}>
+    <div className={`chat-bubble ${role}`}>
       <p>
-        {text.split("\n").map((line, index) => (
+        {content.split("\n").map((line, index) => (
           <React.Fragment key={index}>
             {line}
             <br />
