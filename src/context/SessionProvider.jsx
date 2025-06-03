@@ -31,6 +31,7 @@ export const SessionProvider = ({ children }) => {
 
   const startAuthenticatedSession = (userInfo) => {
     sessionStorage.removeItem("guestSession");
+    sessionStorage.removeItem("guestPlaylists");
     localStorage.setItem("authUser", JSON.stringify(userInfo));
     setSessionType("authenticated");
     setUserData(userInfo.user);

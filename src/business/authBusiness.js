@@ -1,12 +1,20 @@
 import { login, register, loginWithGoogle } from "../services/authService";
-import { useGoogleLogin } from '@react-oauth/google';
+import { useGoogleLogin } from "@react-oauth/google";
 import { useNavigation } from "../hooks/useNavigation";
 import { useSession } from "../hooks/useSession";
 
-export const handleLogin = (email, password) => {
+export const handleLogin = async (
+  email,
+  password,
+  navigateToHome,
+  startAuthenticatedSession
+) => {
   const credentials = { email, password };
-  console.log(credentials);
-  return login(credentials);
+  const response = await login(credentials);
+  console.log(response);
+  startAuthenticatedSession(response);
+  navigateToHome();
+  return response.data;
 };
 
 export const handleRegister = (email, password) => {
@@ -20,11 +28,11 @@ export const useHandleLoginWithGoogle = () => {
   const { startAuthenticatedSession } = useSession();
 
   return useGoogleLogin({
-    flow: 'auth-code',
-    redirect_uri: 'http://localhost:5173', // necessário estar cadastrado no Google Cloud
+    flow: "auth-code",
+    redirect_uri: "http://localhost:5173",
     onSuccess: async ({ code }) => {
       try {
-        const response = await loginWithGoogle(code); 
+        const response = await loginWithGoogle(code);
         startAuthenticatedSession(response);
         navigateToHome();
       } catch (error) {
@@ -33,6 +41,6 @@ export const useHandleLoginWithGoogle = () => {
     },
     onError: (error) => {
       console.error("Erro no login com Google:", error);
-    }
+    },
   });
 };

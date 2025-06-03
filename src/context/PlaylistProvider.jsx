@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { PlaylistContext } from "./PlaylistContext";
 import { useSession } from "../hooks/useSession";
 import { v4 as uuidv4 } from "uuid";
-import { mockPlaylists } from "../data/mockPlaylists";
+import { getChatsHistory } from "../services/aiService";
 
 export const PlaylistProvider = ({ children }) => {
   const { isAuthenticated, isGuest } = useSession();
@@ -11,28 +11,65 @@ export const PlaylistProvider = ({ children }) => {
   const [activePlaylistId, setActivePlaylistId] = useState(null);
 
   useEffect(() => {
-    if (isGuest) {
-      const stored = sessionStorage.getItem("guestPlaylists");
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        setPlaylists(parsed);
-        setActivePlaylistId(parsed.length > 0 ? parsed[0].id : null);
-      } else {
-        const first = createEmptyPlaylist();
-        sessionStorage.setItem("guestPlaylists", JSON.stringify([first]));
-        setPlaylists([first]);
-        setActivePlaylistId(first.id);
+    const fetchPlaylists = async () => {
+      if (isGuest) {
+        const stored = sessionStorage.getItem("guestPlaylists");
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          setPlaylists(parsed);
+          setActivePlaylistId(parsed.length > 0 ? parsed[0].id : null);
+        } else {
+          const first = createEmptyPlaylist();
+          sessionStorage.setItem("guestPlaylists", JSON.stringify([first]));
+          setPlaylists([first]);
+          setActivePlaylistId(first.id);
+        }
       }
-    }
 
-    if (isAuthenticated) {
-      // Para autenticados, pode carregar playlists do backend ou iniciar vazio
-      // Por hora, cria um vazio
-      // const first = createEmptyPlaylist();
-      setPlaylists(mockPlaylists);
-      setActivePlaylistId(mockPlaylists.length > 0 ? mockPlaylists[0].id : null);
-    }
+      if (isAuthenticated) {
+        try {
+          const userPlaylists = await getChatsHistory();
+          console.log("Histórico de playlists do usuário:", userPlaylists);
+
+          const formatted = userPlaylists.map((pl) => ({
+            id: pl.chat_id,
+            createdAt: pl.created_at,
+            messages: formatMessages(pl.messages),
+          }));
+          setPlaylists(formatted);
+          setActivePlaylistId(formatted.length > 0 ? formatted[0].id : null);
+        } catch (error) {
+          console.error("Erro ao carregar histórico do backend:", error);
+        }
+      }
+    };
+
+    fetchPlaylists();
   }, [isGuest, isAuthenticated]);
+
+  const formatMessages = (messages) => {
+    if (!Array.isArray(messages)) return [];
+    const formatted = [];
+    messages.forEach((msgPair) => {
+      if (msgPair.user && typeof msgPair.user === "string") {
+        formatted.push({ role: "user", content: msgPair.user });
+      }
+      if (msgPair.AI && typeof msgPair.AI === "string") {
+        formatted.push({ role: "assistant", content: msgPair.AI });
+      }
+    });
+    return formatted;
+  };
+
+  const updateActivePlaylistId = (newId) => {
+    setPlaylists((prev) => {
+      return prev.map((pl) =>
+        pl.id === activePlaylistId ? { ...pl, id: newId } : pl
+      );
+    });
+
+    setActivePlaylistId(newId);
+  };
 
   const createEmptyPlaylist = () => ({
     id: uuidv4(),
@@ -43,16 +80,18 @@ export const PlaylistProvider = ({ children }) => {
   const startNewPlaylist = () => {
     const newPlaylist = createEmptyPlaylist();
 
-    if (isGuest) { // Reset Playlist
+    if (isGuest) {
       const updatedPlaylists = [newPlaylist];
       setPlaylists(updatedPlaylists);
       setActivePlaylistId(newPlaylist.id);
-      sessionStorage.setItem("guestPlaylists", JSON.stringify(updatedPlaylists));
-    } else { // Add new playlist for authenticated users
+      sessionStorage.setItem(
+        "guestPlaylists",
+        JSON.stringify(updatedPlaylists)
+      );
+    } else {
       const updatedPlaylists = [newPlaylist, ...playlists];
       setPlaylists(updatedPlaylists);
       setActivePlaylistId(newPlaylist.id);
-      // sync backend?
     }
   };
 
@@ -76,7 +115,8 @@ export const PlaylistProvider = ({ children }) => {
     setActivePlaylistId(id);
   };
 
-  const activePlaylist = playlists.find((pl) => pl.id === activePlaylistId) || null;
+  const activePlaylist =
+    playlists.find((pl) => pl.id === activePlaylistId) || null;
 
   return (
     <PlaylistContext.Provider
@@ -84,6 +124,7 @@ export const PlaylistProvider = ({ children }) => {
         playlists,
         currentPlaylist: activePlaylist,
         activePlaylistId,
+        setChatIdCallback: updateActivePlaylistId,
         startNewPlaylist,
         addMessageToPlaylist: addMessageToActivePlaylist,
         selectPlaylistById,

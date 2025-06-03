@@ -2,12 +2,18 @@ import React, { useState } from "react";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
 import { handleLogin, useHandleLoginWithGoogle } from "../../business/authBusiness";
+import { useSession } from "../../hooks/useSession";
+import { useNavigation } from "../../hooks/useNavigation";
 
 function Login() {
+  
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
   const loginWithGoogle = useHandleLoginWithGoogle();
+
+  const { navigateToHome } = useNavigation();
+  const { startAuthenticatedSession } = useSession();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -16,7 +22,7 @@ function Login() {
       if (!email || !password) {
         throw new Error("Email e senha são obrigatórios");
       }
-      const response = await handleLogin(email, password);
+      const response = await handleLogin(email, password, navigateToHome, startAuthenticatedSession);
       console.log(response);
     } catch (err) {
       setError(err.message || "Erro ao fazer login");

@@ -10,10 +10,10 @@ import NewPlaylistButton from "../../components/NewPlaylistButton/NewPlaylistBut
 import { usePlaylist } from "../../hooks/usePlaylist";
 import Sidebar from "../../components/Sidebar";
 
-const NavBar = ({toggleSidebar}) => {
+const NavBar = ({ toggleSidebar }) => {
   const { navigateToLogin, navigateToCreateAccount } = useNavigation();
   const { isAuthenticated, userData, logout } = useSession();
-  const { startNewPlaylist } = usePlaylist();
+  const { startNewPlaylist, playlists } = usePlaylist();
 
   const DEFAULT_AVATAR = `https://ui-avatars.com/api/?name=${encodeURIComponent(
     userData?.name || "User"
@@ -46,12 +46,11 @@ const NavBar = ({toggleSidebar}) => {
       <header className="navbar">
         <div className="navbar-container">
           <div className="logo">
-            <button
-              className="sidebar-toggle-button"
-              onClick={toggleSidebar}
-            >
-              <img src="src/assets/sidebar.svg" alt="Sidebar" />
-            </button>
+            {isAuthenticated && playlists.length > 0 && (
+              <button className="sidebar-toggle-button" onClick={toggleSidebar}>
+                <img src="src/assets/sidebar.svg" alt="Sidebar" />
+              </button>
+            )}
             <NewPlaylistButton onClick={startNewPlaylist} />
             <img
               src="src/assets/vinyl.svg"
@@ -97,10 +96,7 @@ const NavBar = ({toggleSidebar}) => {
 
       <AnimatePresence>
         {isSidebarOpen && (
-          <Sidebar
-            key="sidebar"
-            onClose={() => setIsSidebarOpen(false)}
-          />
+          <Sidebar key="sidebar" onClose={() => setIsSidebarOpen(false)} />
         )}
       </AnimatePresence>
 

@@ -12,26 +12,36 @@ function Home() {
   const [promptText, setPromptText] = useState("");
   const [chatMessages, setChatMessages] = useState([]);
   const [error, setError] = useState(null);
-  const { currentPlaylist, addMessageToPlaylist } = usePlaylist();
+  const { updateActivePlaylistId, currentPlaylist, addMessageToPlaylist } = usePlaylist();
   const hasStarted = chatMessages.length > 0;
 
   useEffect(() => {
-  if (!currentPlaylist) {
-    setChatMessages([]);
-    return;
-  }
+    if (!currentPlaylist) {
+      setChatMessages([]);
+      return;
+    }
 
-  setChatMessages(currentPlaylist.messages || []);
-}, [currentPlaylist]);
-
+    setChatMessages(currentPlaylist.messages || []);
+  }, [currentPlaylist]);
 
   const handleSubmit = async () => {
     try {
+      if (!promptText.trim()) {
+        setError("Digite algo para gerar a playlist.");
+        return;
+      }
       setPromptText("");
-      await processPromptStream({ promptText, setChatMessages, addMessageToPlaylist });
+      await processPromptStream({
+        promptText,
+        setChatMessages,
+        currentPlaylist,
+        addMessageToPlaylist,
+        setChatIdCallback: updateActivePlaylistId,
+      });
     } catch (err) {
-      console.error(err);
-      setError("Erro ao enviar o prompt");
+      const msg = err?.message || "Erro inesperado ao enviar o prompt";
+      console.error(msg);
+      setError(msg);
     }
   };
 

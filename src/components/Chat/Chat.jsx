@@ -13,7 +13,7 @@ function Chat({ messages }) {
   return (
     <div className="chat-container">
       {messages.map((message, index) => (
-        <ChatBubble key={index} content={message.content.trim()} role={message.role} />
+        <ChatBubble key={index} content={typeof message.content === "string" ? message.content.trim() : ""} role={message.role} />
       ))}
       <div ref={bottomRef} />
     </div>

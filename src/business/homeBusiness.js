@@ -3,7 +3,9 @@ import { sendPromptStream } from "../services/aiService";
 export const processPromptStream = async ({
   promptText,
   setChatMessages,
+  currentPlaylist,
   addMessageToPlaylist,
+  setChatIdCallback,
 }) => {
   const userMessage = { content: promptText, role: "user" };
   const aiMessage = { content: "", role: "ai" };
@@ -39,7 +41,21 @@ export const processPromptStream = async ({
     });
   };
 
-  await sendPromptStream({ mensagem: promptText }, handleResponseChunk);
+  const handleChatId = (newId) => {
+    if (!currentPlaylist?.id) {
+      setChatIdCallback(newId); // será tratado no PlaylistProvider
+    }
+  };
+
+  await sendPromptStream(
+    {
+      mensagem: promptText,
+      chat_id: currentPlaylist?.id || undefined,
+      name: currentPlaylist?.name || undefined,
+    },
+    handleResponseChunk,
+    handleChatId
+  );
 
   if (addMessageToPlaylist) {
     addMessageToPlaylist({ content: fullAIText, role: "ai" });
