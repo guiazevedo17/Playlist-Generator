@@ -8,4 +8,12 @@
 
   --color-text-primary: #FFFFFF;
   --color-text-secondary: #2F2519;
+
+  /* Spotify */
+  --spotify-green: #1DB954;
+  --spotify-black: #000000;
+  --spotify-white: #FBFBFB;
+  --spotify-gray: #B3B3B3;
+  --spotify-light-gray: #282828;
+  --spotify-dark-gray: #121212;
 }

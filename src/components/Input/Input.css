@@ -25,5 +25,6 @@
     text-align: left;
     padding: var(--spacing-md);
     box-sizing: border-box;
+    scrollbar-width: none;
   }
   
