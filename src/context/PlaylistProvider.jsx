@@ -11,26 +11,44 @@ export const PlaylistProvider = ({ children }) => {
   const [activePlaylistId, setActivePlaylistId] = useState(null);
 
   useEffect(() => {
+    if (!isGuest && !isAuthenticated) {
+      console.log("⚠️ Aguardando definição de sessão...");
+      return;
+    }
+
     const fetchPlaylists = async () => {
       if (isGuest) {
+        console.log("🟡 Sessão Guest detectada.");
         const stored = sessionStorage.getItem("guestPlaylists");
+        console.log("📦 guestPlaylists recuperado do sessionStorage:", stored);
+
         if (stored) {
           const parsed = JSON.parse(stored);
           setPlaylists(parsed);
           setActivePlaylistId(parsed.length > 0 ? parsed[0].id : null);
+          console.log("✅ guestPlaylists carregado:", parsed);
         } else {
           const first = createEmptyPlaylist();
           sessionStorage.setItem("guestPlaylists", JSON.stringify([first]));
           setPlaylists([first]);
           setActivePlaylistId(first.id);
+          console.log("🆕 guestPlaylists criado e salvo:", first);
         }
       }
 
       if (isAuthenticated) {
-        try {
-          const userPlaylists = await getChatsHistory();
-          console.log("Histórico de playlists do usuário:", userPlaylists);
+        console.log("🟢 Sessão autenticada detectada.");
 
+        try {
+          const cached = localStorage.getItem("userHistory");
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            setPlaylists(parsed);
+            setActivePlaylistId(parsed.length > 0 ? parsed[0].id : null);
+            console.log("📦 userHistory recuperado do localStorage:", parsed);
+          }
+
+          const userPlaylists = await getChatsHistory();
           const formatted = userPlaylists.map((pl) => ({
             id: pl.chat_id,
             createdAt: pl.created_at,
@@ -38,8 +56,10 @@ export const PlaylistProvider = ({ children }) => {
           }));
           setPlaylists(formatted);
           setActivePlaylistId(formatted.length > 0 ? formatted[0].id : null);
+          localStorage.setItem("userHistory", JSON.stringify(formatted));
+          console.log("✅ userHistory atualizado via backend:", formatted);
         } catch (error) {
-          console.error("Erro ao carregar histórico do backend:", error);
+          console.error("❌ Erro ao carregar histórico do backend:", error);
         }
       }
     };
@@ -62,56 +82,88 @@ export const PlaylistProvider = ({ children }) => {
   };
 
   const updateActivePlaylistId = (newId) => {
+    console.log("📝 Atualizando activePlaylistId para:", newId);
     setPlaylists((prev) => {
       return prev.map((pl) =>
         pl.id === activePlaylistId ? { ...pl, id: newId } : pl
       );
     });
-
     setActivePlaylistId(newId);
   };
 
-  const createEmptyPlaylist = () => ({
-    id: uuidv4(),
-    createdAt: Date.now(),
-    messages: [],
-  });
+  const createEmptyPlaylist = () => {
+    const empty = {
+      id: uuidv4(),
+      createdAt: Date.now(),
+      messages: [],
+    };
+    console.log("📀 Playlist vazia criada:", empty);
+    return empty;
+  };
 
   const startNewPlaylist = () => {
-    const newPlaylist = createEmptyPlaylist();
-
-    if (isGuest) {
-      const updatedPlaylists = [newPlaylist];
-      setPlaylists(updatedPlaylists);
-      setActivePlaylistId(newPlaylist.id);
-      sessionStorage.setItem(
-        "guestPlaylists",
-        JSON.stringify(updatedPlaylists)
-      );
-    } else {
-      const updatedPlaylists = [newPlaylist, ...playlists];
-      setPlaylists(updatedPlaylists);
-      setActivePlaylistId(newPlaylist.id);
+    console.log("🆕 Iniciando nova playlist (sem chatId ainda)");
+    setActivePlaylistId(null);
+    if(isGuest) {
+      localStorage.removeItem("userHistory");
     }
   };
 
-  const addMessageToActivePlaylist = (message) => {
-    setPlaylists((prev) => {
-      const updated = prev.map((pl) =>
-        pl.id === activePlaylistId
-          ? { ...pl, messages: [...pl.messages, message] }
-          : pl
-      );
+  const addMessageToPlaylist = (message, chatId = activePlaylistId) => {
+    console.log("📨 Adicionando mensagem à playlist:", { chatId, message });
 
-      if (isGuest) {
-        sessionStorage.setItem("guestPlaylists", JSON.stringify(updated));
+    setPlaylists((prev) => {
+      const idx = prev.findIndex((p) => p.id === chatId);
+
+      if (idx === -1 && chatId) {
+        console.log("🔧 Playlist inexistente, criando nova.");
+        const newPlaylist = {
+          id: chatId,
+          messages: [message],
+          createdAt: new Date().toISOString(),
+        };
+        const updated = [...prev, newPlaylist];
+
+        if (isGuest) {
+          sessionStorage.setItem("guestPlaylists", JSON.stringify(updated));
+          console.log("💾 guestPlaylists salvo no sessionStorage:", updated);
+        } else if (isAuthenticated) {
+          localStorage.setItem("userHistory", JSON.stringify(updated));
+          console.log("💾 userHistory salvo no localStorage:", updated);
+        }
+
+        return updated;
       }
 
-      return updated;
+      if (idx !== -1) {
+        const updated = [...prev];
+        updated[idx] = {
+          ...updated[idx],
+          messages: [...updated[idx].messages, message],
+        };
+
+        if (isGuest) {
+          sessionStorage.setItem("guestPlaylists", JSON.stringify(updated));
+          console.log("💾 guestPlaylists atualizado:", updated);
+        } else if (isAuthenticated) {
+          localStorage.setItem("userHistory", JSON.stringify(updated));
+          console.log("💾 userHistory atualizado:", updated);
+        }
+
+        return updated;
+      }
+
+      console.warn("⚠️ Nenhuma playlist encontrada e chatId indefinido.");
+      return prev;
     });
+
+    if (chatId) {
+      setActivePlaylistId(chatId);
+    }
   };
 
   const selectPlaylistById = (id) => {
+    console.log("🎯 Selecionando playlist por ID:", id);
     setActivePlaylistId(id);
   };
 
@@ -126,7 +178,7 @@ export const PlaylistProvider = ({ children }) => {
         activePlaylistId,
         setChatIdCallback: updateActivePlaylistId,
         startNewPlaylist,
-        addMessageToPlaylist: addMessageToActivePlaylist,
+        addMessageToPlaylist,
         selectPlaylistById,
       }}
     >

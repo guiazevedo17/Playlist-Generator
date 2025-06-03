@@ -11,9 +11,9 @@ export const processPromptStream = async ({
   const aiMessage = { content: "", role: "ai" };
 
   setChatMessages((prev) => [...prev, userMessage, aiMessage]);
-  if (addMessageToPlaylist) addMessageToPlaylist(userMessage);
 
   let fullAIText = "";
+  let newChatId = null;
 
   const addTextWithDelay = (chunk) => {
     setChatMessages((prevMessages) => {
@@ -41,11 +41,12 @@ export const processPromptStream = async ({
     });
   };
 
-  const handleChatId = (newId) => {
-    if (!currentPlaylist?.id) {
-      setChatIdCallback(newId); // será tratado no PlaylistProvider
-    }
-  };
+  // const handleChatId = (newId) => {
+  //   newChatId = newId;
+  //   if (!currentPlaylist?.id) {
+  //     setChatIdCallback(newId);
+  //   }
+  // };
 
   await sendPromptStream(
     {
@@ -54,10 +55,22 @@ export const processPromptStream = async ({
       name: currentPlaylist?.name || undefined,
     },
     handleResponseChunk,
-    handleChatId
+    (receivedChatId) => {
+      newChatId = receivedChatId;
+      // Atualiza somente se o playlist ainda não tem ID
+      if (!currentPlaylist?.id) {
+        setChatIdCallback(receivedChatId);
+      }
+    }
   );
 
-  if (addMessageToPlaylist) {
-    addMessageToPlaylist({ content: fullAIText, role: "ai" });
+  // Garante que `newChatId` esteja definido
+  const chatIdToUse = newChatId || currentPlaylist?.id;
+
+  if (addMessageToPlaylist && chatIdToUse) {
+    addMessageToPlaylist({ content: promptText, role: "user" }, chatIdToUse);
+    addMessageToPlaylist({ content: fullAIText, role: "ai" }, chatIdToUse);
+  } else {
+    console.warn("❌ Nenhum chatId disponível para adicionar mensagens!");
   }
 };

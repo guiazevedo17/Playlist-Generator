@@ -1,4 +1,5 @@
 import api from "./api";
+// import { getChatsHistoryEndpoint } from "./endpoints";
 import { getPromptEndpoint, getChatsHistoryEndpoint } from "./endpoints";
 
 export const sendPromptStream = async (
@@ -6,6 +7,7 @@ export const sendPromptStream = async (
   onDataChunk,
   onChatIdDetected
 ) => {
+  console.log(prompt)
   try {
     const response = await fetch(getPromptEndpoint(), {
       method: "POST",

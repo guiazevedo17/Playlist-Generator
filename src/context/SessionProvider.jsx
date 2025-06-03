@@ -40,6 +40,7 @@ export const SessionProvider = ({ children }) => {
   const logoutUser = async () => {
     await logout();
     localStorage.removeItem("authUser");
+    localStorage.removeItem("userHistory");
     setSessionType(null);
     setUserData(null);
   };
