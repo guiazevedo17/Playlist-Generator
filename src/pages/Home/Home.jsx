@@ -36,7 +36,7 @@ function Home() {
         setChatMessages,
         currentPlaylist,
         addMessageToPlaylist,
-        setChatIdCallback: updateActivePlaylistId,
+        updateActivePlaylistId,
       });
     } catch (err) {
       const msg = err?.message || "Erro inesperado ao enviar o prompt";

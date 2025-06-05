@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { PlaylistContext } from "./PlaylistContext";
 import { useSession } from "../hooks/useSession";
 import { v4 as uuidv4 } from "uuid";
-import { getChatsHistory } from "../services/aiService";
+import { getChatsHistory, deleteChat } from "../services/aiService";
 
 export const PlaylistProvider = ({ children }) => {
   const { isAuthenticated, isGuest } = useSession();
@@ -104,7 +104,7 @@ export const PlaylistProvider = ({ children }) => {
   const startNewPlaylist = () => {
     console.log("🆕 Iniciando nova playlist (sem chatId ainda)");
     setActivePlaylistId(null);
-    if(isGuest) {
+    if (isGuest) {
       localStorage.removeItem("userHistory");
     }
   };
@@ -131,6 +131,9 @@ export const PlaylistProvider = ({ children }) => {
           localStorage.setItem("userHistory", JSON.stringify(updated));
           console.log("💾 userHistory salvo no localStorage:", updated);
         }
+
+        // Atualiza também o ID da playlist ativa
+        setActivePlaylistId(chatId);
 
         return updated;
       }
@@ -162,6 +165,26 @@ export const PlaylistProvider = ({ children }) => {
     }
   };
 
+  const removePlaylist = async (chatId) => {
+    try {
+      await deleteChat(chatId);
+      setPlaylists((prev) => {
+        const updated = prev.filter((pl) => pl.id !== chatId);
+        localStorage.setItem("userHistory", JSON.stringify(updated));
+        return updated;
+      });
+
+      // Ajustar activePlaylistId se a atual foi removida
+      if (chatId === activePlaylistId) {
+        const next = playlists.find((pl) => pl.id !== chatId);
+        setActivePlaylistId(next?.id || null);
+      }
+    } catch (err) {
+      console.error("Failed to delete playlist:", err);
+      throw err;
+    }
+  };
+
   const selectPlaylistById = (id) => {
     console.log("🎯 Selecionando playlist por ID:", id);
     setActivePlaylistId(id);
@@ -169,6 +192,14 @@ export const PlaylistProvider = ({ children }) => {
 
   const activePlaylist =
     playlists.find((pl) => pl.id === activePlaylistId) || null;
+
+  const clearPlaylists = () => {
+    console.log("🧹 Limpando todas as playlists e estado ativo...");
+    setPlaylists([]);
+    setActivePlaylistId(null);
+    localStorage.removeItem("userHistory");
+    sessionStorage.removeItem("guestPlaylists");
+  };
 
   return (
     <PlaylistContext.Provider
@@ -179,7 +210,9 @@ export const PlaylistProvider = ({ children }) => {
         setChatIdCallback: updateActivePlaylistId,
         startNewPlaylist,
         addMessageToPlaylist,
+        removePlaylist,
         selectPlaylistById,
+        clearPlaylists,
       }}
     >
       {children}

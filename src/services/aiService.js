@@ -1,19 +1,21 @@
 import api from "./api";
-// import { getChatsHistoryEndpoint } from "./endpoints";
-import { getPromptEndpoint, getChatsHistoryEndpoint } from "./endpoints";
+import {
+  getPromptEndpoint,
+  getChatsHistoryEndpoint,
+  getDeleteChatEndpoint,
+} from "./endpoints";
 
+// ⚠️ fetch() é usado aqui no lugar de axios porque precisamos de streaming real-time
+// axios no navegador não lida corretamente com StreamingResponse (ele aguarda o corpo completo)
 export const sendPromptStream = async (
   prompt,
   onDataChunk,
   onChatIdDetected
 ) => {
-  console.log(prompt)
   try {
     const response = await fetch(getPromptEndpoint(), {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
       credentials: "include",
       body: JSON.stringify(prompt),
     });
@@ -25,36 +27,46 @@ export const sendPromptStream = async (
     const reader = response.body.getReader();
     const decoder = new TextDecoder();
 
-    let receivedFirstChunk = false;
+    let detectedChatId = null;
+    let firstChunkHandled = false;
 
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
 
       const chunk = decoder.decode(value, { stream: true });
+      console.log("📦 Chunk recebido:", chunk);
 
-      if (!receivedFirstChunk) {
-        receivedFirstChunk = true;
+      if (!firstChunkHandled) {
+        const firstLine = chunk.trim().split("\n")[0];
+
         try {
-          const parsed = JSON.parse(chunk.trim());
-          if (parsed.chat_id && onChatIdDetected) {
-            onChatIdDetected(parsed.chat_id);
+          const parsed = JSON.parse(firstLine);
+
+          if (parsed.chat_id) {
+            console.log("✅ chat_id detectado:", parsed.chat_id);
+            detectedChatId = parsed.chat_id;
+            if (onChatIdDetected) onChatIdDetected(parsed.chat_id);
+            firstChunkHandled = true;
+            continue; // ✅ ignora esse chunk — não manda para a UI
           }
-          continue; // não exibir isso como texto do AI
-        } catch {
-          // fallback: não era JSON válido
+        } catch (err) {
+          console.warn("⚠️ Falha ao interpretar chunk inicial como JSON:", err.message);
         }
+
+        firstChunkHandled = true;
       }
-      await onDataChunk(chunk);
+
+      await onDataChunk(chunk); // apenas envia à UI se não for o JSON
     }
+
+    return detectedChatId;
   } catch (error) {
     console.error("Erro ao enviar o prompt (stream):", error);
     throw error;
   }
 };
 
-// ⚠️ fetch() é usado aqui no lugar de axios porque precisamos de streaming real-time
-// axios no navegador não lida corretamente com StreamingResponse (ele aguarda o corpo completo)
 
 export const getChatsHistory = async () => {
   try {
@@ -65,5 +77,15 @@ export const getChatsHistory = async () => {
     throw (
       error.response?.data || { message: "Erro ao obter histórico do usuário" }
     );
+  }
+};
+
+export const deleteChat = async (chatId) => {
+  try {
+    const response = await api.delete(getDeleteChatEndpoint(chatId));
+    return response.data;
+  } catch (error) {
+    console.error("Error deleting chat:", error.response || error);
+    throw error.response?.data || { message: "Failed to delete chat" };
   }
 };
