@@ -35,7 +35,6 @@ export const sendPromptStream = async (
       if (done) break;
 
       const chunk = decoder.decode(value, { stream: true });
-      console.log("📦 Chunk recebido:", chunk);
 
       if (!firstChunkHandled) {
         const firstLine = chunk.trim().split("\n")[0];

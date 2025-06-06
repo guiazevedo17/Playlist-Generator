@@ -1,8 +1,8 @@
 import ReactDOM from "react-dom/client";
 import App from "./App";
+import { GoogleOAuthProvider } from "@react-oauth/google";
 import { BrowserRouter } from "react-router-dom";
 import { SessionProvider } from "./context/SessionProvider";
-import { GoogleOAuthProvider } from "@react-oauth/google";
 import { PlaylistProvider } from "./context/PlaylistProvider";
 import "./index.css";
 
