@@ -20,7 +20,7 @@ export const exportPlaylistToSpotify = async (songs = []) => {
     return response.data;
   } catch (error) {
     if (error.response?.status === 401 && error.response.data?.url) {
-      return { url: error.response.data.url }; // redirecionar para Spotify
+      return { url: error.response.data.url };
     }
     throw error;
   }
