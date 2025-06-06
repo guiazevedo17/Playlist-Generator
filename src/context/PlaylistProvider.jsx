@@ -43,8 +43,9 @@ export const PlaylistProvider = ({ children }) => {
           const cached = localStorage.getItem("userHistory");
           if (cached) {
             const parsed = JSON.parse(cached);
-            setPlaylists(parsed);
-            setActivePlaylistId(parsed.length > 0 ? parsed[0].id : null);
+            const ordered = sortPlaylistsByDateDesc(parsed);
+            setPlaylists(ordered);
+            setActivePlaylistId(ordered.length > 0 ? ordered[0].id : null);
             console.log("📦 userHistory recuperado do localStorage:", parsed);
           }
 
@@ -54,8 +55,10 @@ export const PlaylistProvider = ({ children }) => {
             createdAt: pl.created_at,
             messages: formatMessages(pl.messages),
           }));
-          setPlaylists(formatted);
-          setActivePlaylistId(formatted.length > 0 ? formatted[0].id : null);
+          const ordered = sortPlaylistsByDateDesc(formatted);
+          setPlaylists(ordered);
+          setActivePlaylistId(ordered.length > 0 ? ordered[0].id : null);
+
           localStorage.setItem("userHistory", JSON.stringify(formatted));
           console.log("✅ userHistory atualizado via backend:", formatted);
         } catch (error) {
@@ -66,6 +69,10 @@ export const PlaylistProvider = ({ children }) => {
 
     fetchPlaylists();
   }, [isGuest, isAuthenticated]);
+
+  const sortPlaylistsByDateDesc = (list) => {
+    return list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  };
 
   const formatMessages = (messages) => {
     if (!Array.isArray(messages)) return [];
