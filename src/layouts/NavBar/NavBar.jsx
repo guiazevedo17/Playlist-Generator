@@ -2,7 +2,7 @@ import "./NavBar.css";
 import { useState, useRef, useEffect } from "react";
 import Button from "../../components/Button";
 import UserMenuDropdown from "../../components/UserMenuDropdown";
-import LogoutModal from "../../components/LogoutModal";
+import ConfirmationModal from "../../components/ConfirmationModal";
 import { useNavigation } from "../../hooks/useNavigation";
 import { useSession } from "../../hooks/useSession";
 import { AnimatePresence } from "framer-motion";
@@ -101,7 +101,8 @@ const NavBar = ({ toggleSidebar }) => {
       </AnimatePresence>
 
       {showModal && (
-        <LogoutModal
+        <ConfirmationModal
+          message="Tem certeza que deseja sair?"
           onCancel={() => setShowModal(false)}
           onConfirm={() => {
             logout();

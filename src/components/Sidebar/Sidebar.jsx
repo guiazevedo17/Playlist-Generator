@@ -1,7 +1,8 @@
 // eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
 import { usePlaylist } from "../../hooks/usePlaylist";
-import { useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
+import ConfirmationModal from "../ConfirmationModal";
 import "./Sidebar.css";
 
 const sidebarVariants = {
@@ -13,12 +14,34 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
   const { playlists, selectPlaylistById, removePlaylist, activePlaylistId } =
     usePlaylist();
 
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [playlistToDelete, setPlaylistToDelete] = useState(null);
+
   const listRef = useRef(null);
   const bottomRef = useRef(null);
-  const prevLengthRef = useRef(playlists.length); // armazenar o tamanho anterior
+  const prevLengthRef = useRef(playlists.length);
 
   const handlePlaylistClick = (id) => {
     selectPlaylistById(id);
+  };
+
+  const handleDeleteClick = (e, playlistId) => {
+    e.stopPropagation();
+    setPlaylistToDelete(playlistId);
+    setShowConfirmModal(true);
+  };
+
+  const confirmDeletion = () => {
+    if (playlistToDelete) {
+      removePlaylist(playlistToDelete);
+      setPlaylistToDelete(null);
+    }
+    setShowConfirmModal(false);
+  };
+
+  const cancelDeletion = () => {
+    setPlaylistToDelete(null);
+    setShowConfirmModal(false);
   };
 
   useEffect(() => {
@@ -37,12 +60,10 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
     requestAnimationFrame(() => {
       updateFadeVisibility();
 
-      // Só faz scroll animado se a lista tiver crescido
       if (playlists.length > prevLengthRef.current) {
         bottomRef.current?.scrollIntoView({ behavior: "smooth" });
       }
 
-      // Atualiza o tamanho anterior após a verificação
       prevLengthRef.current = playlists.length;
     });
 
@@ -51,56 +72,63 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
   }, [playlists.length]);
 
   return (
-    <motion.aside
-      className="sidebar"
-      variants={sidebarVariants}
-      initial={false}
-      animate={isOpen ? "open" : "closed"}
-    >
-      <button onClick={toggleSidebar} className="close-btn">
-        <img src="src/assets/sidebar.svg" alt="" />
-      </button>
-      <div className="sidebar-content">
-        <div className="scroll-wrapper">
-          <ul ref={listRef}>
-            {playlists.map((playlist) => (
-              <li
-                key={playlist.id}
-                className={playlist.id === activePlaylistId ? "active" : ""}
-              >
-                <div
-                  className="playlist-entry"
-                  onClick={() => handlePlaylistClick(playlist.id)}
+    <>
+      <motion.aside
+        className="sidebar"
+        variants={sidebarVariants}
+        initial={false}
+        animate={isOpen ? "open" : "closed"}
+      >
+        <button onClick={toggleSidebar} className="close-btn">
+          <img src="src/assets/sidebar.svg" alt="" />
+        </button>
+        <div className="sidebar-content">
+          <div className="scroll-wrapper">
+            <ul ref={listRef}>
+              {playlists.map((playlist) => (
+                <li
+                  key={playlist.id}
+                  className={playlist.id === activePlaylistId ? "active" : ""}
                 >
-                  <p>
-                    {new Date(playlist.createdAt).toLocaleDateString("pt-BR", {
-                      day: "2-digit",
-                      month: "2-digit",
-                      year: "numeric",
-                    })}
-                  </p>
-                  <button
-                    className="delete-btn"
-                    title="Delete playlist"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      const confirmed = window.confirm(
-                        "Are you sure you want to delete this playlist?"
-                      );
-                      if (confirmed) removePlaylist(playlist.id);
-                    }}
+                  <div
+                    className="playlist-entry"
+                    onClick={() => handlePlaylistClick(playlist.id)}
                   >
-                    <img src="src/assets/trash.svg" alt="" />
-                  </button>
-                </div>
-              </li>
-            ))}
-            <div ref={bottomRef} />
-          </ul>
-          <div className="fade-footer" />
+                    <p>
+                      {new Date(playlist.createdAt).toLocaleDateString(
+                        "pt-BR",
+                        {
+                          day: "2-digit",
+                          month: "2-digit",
+                          year: "numeric",
+                        }
+                      )}
+                    </p>
+                    <button
+                      className="delete-btn"
+                      title="Delete playlist"
+                      onClick={(e) => handleDeleteClick(e, playlist.id)}
+                    >
+                      <img src="src/assets/trash.svg" alt="" />
+                    </button>
+                  </div>
+                </li>
+              ))}
+              <div ref={bottomRef} />
+            </ul>
+            <div className="fade-footer" />
+          </div>
         </div>
-      </div>
-    </motion.aside>
+      </motion.aside>
+
+      {showConfirmModal && (
+        <ConfirmationModal
+          message="Tem certeza que deseja deletar esta playlist?"
+          onCancel={cancelDeletion}
+          onConfirm={confirmDeletion}
+        />
+      )}
+    </>
   );
 };
 
