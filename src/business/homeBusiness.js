@@ -30,7 +30,7 @@ export const processPromptStream = async ({
           return updated;
         });
         resolve();
-      }, 50);
+      }, 25);
     });
   };
 

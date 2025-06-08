@@ -17,10 +17,13 @@ export const handleLogin = async (
   return response.data;
 };
 
-export const handleRegister = (email, password) => {
+export const handleRegister = async (email, password, navigateToLogin) => {
   const userData = { email, password };
   console.log(userData);
-  return register(userData);
+  const response = await register(userData);
+  console.log(response);
+  navigateToLogin();
+  return response;
 };
 
 export const useHandleLoginWithGoogle = () => {

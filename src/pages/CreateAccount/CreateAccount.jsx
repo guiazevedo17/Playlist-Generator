@@ -2,12 +2,14 @@ import React, { useState } from "react";
 import Input from "../../components/Input"; 
 import Button from "../../components/Button"; 
 import { handleRegister, useHandleLoginWithGoogle } from "../../business/authBusiness"; 
+import { useNavigation } from "../../hooks/useNavigation";
 
 function CreateAccount() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
   const loginWithGoogle = useHandleLoginWithGoogle();
+  const { navigateToLogin } = useNavigation();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -17,7 +19,7 @@ function CreateAccount() {
         throw new Error("Email e senha são obrigatórios");
       }
 
-      const response = await handleRegister(email, password);
+      const response = await handleRegister(email, password, navigateToLogin);
       console.log(response);
     } catch (err) {
       setError(err.message || "Erro ao criar conta");
