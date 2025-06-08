@@ -7,6 +7,7 @@ import Chat from "../../components/Chat";
 import "./Home.css";
 import { processPromptStream } from "../../business/homeBusiness";
 import { usePlaylist } from "../../hooks/usePlaylist";
+import AnimatedWave from "../../components/AnimatedWave";
 
 function Home() {
   const [promptText, setPromptText] = useState("");
@@ -57,6 +58,7 @@ function Home() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6 }}
           >
+            <AnimatedWave />
             <motion.h1
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}

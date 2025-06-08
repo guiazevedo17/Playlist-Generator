@@ -16,9 +16,14 @@
 }
 
 .home-intro {
+  position: relative;
   justify-content: center;
   align-items: center;
   flex: 1;
+}
+
+.home-intro > * {
+  z-index: 10;
 }
 
 .home-chat {
