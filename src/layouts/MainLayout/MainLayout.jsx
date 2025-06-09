@@ -50,23 +50,23 @@ const MainLayout = () => {
   }, [isAuthenticated, shouldOpenSidebar]);
 
   useEffect(() => {
-    const current = playlists.length;
-    const previous = prevPlaylistLength.current;
+    if (isAuthenticated) {
+      const current = playlists.length;
+      const previous = prevPlaylistLength.current;
 
-    // Se a lista foi esvaziada
-    if (current === 0 && previous > 0) {
-      setIsSidebarOpen(false);
-      localStorage.setItem("sidebarState", "false");
+      if (current === 0 && previous > 0) {
+        setIsSidebarOpen(false);
+        localStorage.setItem("sidebarState", "false");
+      }
+
+      if (current === 1 && previous === 0) {
+        setIsSidebarOpen(true);
+        localStorage.setItem("sidebarState", "true");
+      }
+
+      prevPlaylistLength.current = current;
     }
-
-    // Se acabou de ser criada a primeira playlist
-    if (current === 1 && previous === 0) {
-      setIsSidebarOpen(true);
-      localStorage.setItem("sidebarState", "true");
-    }
-
-    prevPlaylistLength.current = current;
-  }, [playlists]);
+  }, [isAuthenticated, playlists]);
 
   return (
     <>

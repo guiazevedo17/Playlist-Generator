@@ -12,7 +12,7 @@ import Sidebar from "../../components/Sidebar";
 
 const NavBar = ({ toggleSidebar }) => {
   const { navigateToLogin, navigateToCreateAccount } = useNavigation();
-  const { isAuthenticated, userData, logout } = useSession();
+  const { isGuest, isAuthenticated, userData, logout } = useSession();
   const { startNewPlaylist, playlists } = usePlaylist();
 
   const DEFAULT_AVATAR = `https://ui-avatars.com/api/?name=${encodeURIComponent(
@@ -20,7 +20,10 @@ const NavBar = ({ toggleSidebar }) => {
   )}&background=random`;
 
   const [showDropdown, setShowDropdown] = useState(false);
-  const [showModal, setShowModal] = useState(false);
+
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [showGuestConfirmModal, setShowGuestConfirmModal] = useState(false);
+
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const avatarRef = useRef(null);
@@ -28,6 +31,20 @@ const NavBar = ({ toggleSidebar }) => {
   const handleClickOutside = (event) => {
     if (avatarRef.current && !avatarRef.current.contains(event.target)) {
       setShowDropdown(false);
+    }
+  };
+
+  const handleNewPlaylistClick = () => {
+    if (isAuthenticated) {
+      startNewPlaylist();
+    } else if (isGuest) {
+      const hasMessages = playlists[0]?.messages?.length > 0;
+
+      if(hasMessages){
+        setShowGuestConfirmModal(true);
+      } else {
+        return
+      }
     }
   };
 
@@ -51,7 +68,7 @@ const NavBar = ({ toggleSidebar }) => {
                 <img src="src/assets/sidebar.svg" alt="Sidebar" />
               </button>
             )}
-            <NewPlaylistButton onClick={startNewPlaylist} />
+            <NewPlaylistButton onClick={handleNewPlaylistClick} />
             <img
               src="src/assets/vinyl.svg"
               alt="Logo do Projeto"
@@ -75,7 +92,7 @@ const NavBar = ({ toggleSidebar }) => {
                   <UserMenuDropdown
                     onLogoutClick={() => {
                       setShowDropdown(false);
-                      setShowModal(true);
+                      setShowLogoutModal(true);
                     }}
                   />
                 )}
@@ -100,13 +117,24 @@ const NavBar = ({ toggleSidebar }) => {
         )}
       </AnimatePresence>
 
-      {showModal && (
+      {showLogoutModal && (
         <ConfirmationModal
           message="Tem certeza que deseja sair?"
-          onCancel={() => setShowModal(false)}
+          onCancel={() => setShowLogoutModal(false)}
           onConfirm={() => {
             logout();
-            setShowModal(false);
+            setShowLogoutModal(false);
+          }}
+        />
+      )}
+
+      {showGuestConfirmModal && (
+        <ConfirmationModal
+          message="Iniciar uma nova playlist irá apagar seu progresso atual. Deseja continuar?"
+          onCancel={() => setShowGuestConfirmModal(false)}
+          onConfirm={() => {
+            startNewPlaylist();
+            setShowGuestConfirmModal(false);
           }}
         />
       )}
