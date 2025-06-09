@@ -1,15 +1,21 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registerSchema } from "../../schemas/authSchema";
-import { handleRegister, useHandleLoginWithGoogle } from "../../business/authBusiness";
+import {
+  handleRegister,
+  useHandleLoginWithGoogle,
+} from "../../business/authBusiness";
 import { useNavigation } from "../../hooks/useNavigation";
+import ErrorToast from "../../components/ErrorToast";
 
 function CreateAccount() {
   const loginWithGoogle = useHandleLoginWithGoogle();
   const { navigateToLogin } = useNavigation();
+
+  const [errorToast, setErrorToast] = useState({ message: "", visible: false });
 
   const {
     register,
@@ -31,7 +37,10 @@ function CreateAccount() {
       console.log("Tentando criar conta com:", data);
       await handleRegister(data, navigateToLogin);
     } catch (err) {
-      alert(err.message || "Erro ao criar conta");
+      setErrorToast({
+        message: err.message || "Erro ao criar conta",
+        visible: true,
+      });
     }
   };
 
@@ -83,6 +92,12 @@ function CreateAccount() {
           Continuar com <img src="src/assets/google.svg" alt="Google" />
         </Button>
       </div>
+
+      <ErrorToast
+        message={errorToast.message}
+        isVisible={errorToast.visible}
+        onClose={() => setErrorToast({ ...errorToast, visible: false })}
+      />
     </>
   );
 }

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 // eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from "framer-motion";
 import Input from "../../components/Input/";
@@ -8,12 +8,16 @@ import "./Home.css";
 import { processPromptStream } from "../../business/homeBusiness";
 import { usePlaylist } from "../../hooks/usePlaylist";
 import AnimatedWave from "../../components/AnimatedWave";
+import ErrorToast from "../../components/ErrorToast";
 
 function Home() {
   const [promptText, setPromptText] = useState("");
   const [chatMessages, setChatMessages] = useState([]);
-  const [error, setError] = useState(null);
-  const { updateActivePlaylistId, currentPlaylist, addMessageToPlaylist } = usePlaylist();
+  const [errorToast, setErrorToast] = useState({ message: "", visible: false });
+
+  const { updateActivePlaylistId, currentPlaylist, addMessageToPlaylist } =
+    usePlaylist();
+
   const hasStarted = chatMessages.length > 0;
 
   useEffect(() => {
@@ -28,10 +32,14 @@ function Home() {
   const handleSubmit = async () => {
     try {
       if (!promptText.trim()) {
-        setError("Digite algo para gerar a playlist.");
-        return;
+        return setErrorToast({
+          message: "Digite algo para gerar a playlist",
+          visible: true,
+        });
       }
+
       setPromptText("");
+
       await processPromptStream({
         promptText,
         setChatMessages,
@@ -40,9 +48,9 @@ function Home() {
         updateActivePlaylistId,
       });
     } catch (err) {
-      const msg = err?.message || "Erro inesperado ao enviar o prompt";
-      console.error(msg);
-      setError(msg);
+      const msg = "Erro inesperado ao enviar o prompt";
+      console.error(err?.message);
+      setErrorToast({ message: msg, visible: true });
     }
   };
 
@@ -94,9 +102,6 @@ function Home() {
               <Chat messages={chatMessages} />
             </div>
 
-            {error && <p className="error">{error}</p>}
-
-            {/* Input desliza para posição inferior */}
             <motion.div layoutId="chat-input" className="chat-input">
               <Input
                 style="prompt"
@@ -112,6 +117,12 @@ function Home() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <ErrorToast
+        message={errorToast.message}
+        isVisible={errorToast.visible}
+        onClose={() => setErrorToast({ ...errorToast, visible: false })}
+      />
     </div>
   );
 }

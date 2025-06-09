@@ -1,17 +1,23 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
-import { handleLogin, useHandleLoginWithGoogle } from "../../business/authBusiness";
+import {
+  handleLogin,
+  useHandleLoginWithGoogle,
+} from "../../business/authBusiness";
 import { useSession } from "../../hooks/useSession";
 import { useNavigation } from "../../hooks/useNavigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema } from "../../schemas/authSchema";
+import ErrorToast from "../../components/ErrorToast";
 
 function Login() {
   const loginWithGoogle = useHandleLoginWithGoogle();
   const { navigateToHome } = useNavigation();
   const { startAuthenticatedSession } = useSession();
+
+  const [errorToast, setErrorToast] = useState({ message: "", visible: false });
 
   const {
     register,
@@ -31,11 +37,18 @@ function Login() {
   const onSubmit = async ({ email, password }) => {
     try {
       console.log("Tentando fazer login com:\n* " + email + "\n* " + password);
-      const response = await handleLogin(email, password, navigateToHome, startAuthenticatedSession);
+      const response = await handleLogin(
+        email,
+        password,
+        navigateToHome,
+        startAuthenticatedSession
+      );
       console.log(response);
     } catch (err) {
-      // Erro de autenticação (não de validação)
-      alert(err.message || "Erro ao fazer login");
+      setErrorToast({
+        message: err.message || "Erro ao fazer login",
+        visible: true,
+      });
     }
   };
 
@@ -75,6 +88,12 @@ function Login() {
           Continuar com <img src="src/assets/google.svg" alt="Google" />
         </Button>
       </div>
+
+      <ErrorToast
+        message={errorToast.message}
+        isVisible={errorToast.visible}
+        onClose={() => setErrorToast({ ...errorToast, visible: false })}
+      />
     </>
   );
 }
