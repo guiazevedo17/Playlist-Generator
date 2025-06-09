@@ -10,10 +10,12 @@ function PlaylistCard({ items = [] }) {
   const [playlistUrl, setPlaylistUrl] = useState("");
 
   const handleExtract = async () => {
-    // const token = localStorage.getItem("spotify_token");
-    // if (!token) return;
-    setShowModal(true);
-    setIsLoading(true);
+    const token = localStorage.getItem("spotify_token");
+    if (token) {
+      setShowModal(true);
+      setIsLoading(true);
+    }
+
     try {
       const response = await exportPlaylistToSpotify(items);
 
