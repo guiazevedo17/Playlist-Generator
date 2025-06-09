@@ -17,8 +17,7 @@ export const handleLogin = async (
   return response.data;
 };
 
-export const handleRegister = async (email, password, navigateToLogin) => {
-  const userData = { email, password };
+export const handleRegister = async (userData, navigateToLogin) => {
   console.log(userData);
   const response = await register(userData);
   console.log(response);

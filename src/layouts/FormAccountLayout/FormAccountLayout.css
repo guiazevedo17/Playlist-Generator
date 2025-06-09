@@ -50,8 +50,12 @@
   width: 100%;
 }
 
-.form-account-content > div > form input:first-of-type {
+.form-account-content > div > form input {
   margin-bottom: 1rem;
+}
+
+.form-account-content > div > form input:last-of-type {
+  margin-bottom: 0;
 } 
 
 .form-account-content > div > form > button,  .form-account-content > div > button{

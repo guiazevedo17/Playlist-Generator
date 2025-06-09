@@ -5,6 +5,8 @@ import { handleRegister, useHandleLoginWithGoogle } from "../../business/authBus
 import { useNavigation } from "../../hooks/useNavigation";
 
 function CreateAccount() {
+  const [name, setName] = useState("");
+  const [birthDate, setBirthDate] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
@@ -18,8 +20,14 @@ function CreateAccount() {
       if (!email || !password) {
         throw new Error("Email e senha são obrigatórios");
       }
+      const userData = {
+        name,
+        birthDate,
+        email,
+        password
+      }
 
-      const response = await handleRegister(email, password, navigateToLogin);
+      const response = await handleRegister(userData, navigateToLogin);
       console.log(response);
     } catch (err) {
       setError(err.message || "Erro ao criar conta");
@@ -33,6 +41,18 @@ function CreateAccount() {
       <div>
         <form onSubmit={handleSubmit}>
           <Input
+            type="text"
+            placeholder="Nome"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
+          <Input
+            type="date"
+            placeholder="Data de Nascimento"
+            value={birthDate}
+            onChange={(e) => setBirthDate(e.target.value)}
+          />
+          <Input
             type="email"
             placeholder="Email"
             value={email}
@@ -45,7 +65,7 @@ function CreateAccount() {
             onChange={(e) => setPassword(e.target.value)}
           />
           {error && <p style={{ color: "red", width: "100%" }}>{error}</p>}{" "}
-          <Button type="submit">Entrar</Button>
+          <Button type="submit">Cadastrar</Button>
         </form>
 
         <p>
