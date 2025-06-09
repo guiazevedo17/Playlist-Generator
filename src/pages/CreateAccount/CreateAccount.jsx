@@ -1,36 +1,36 @@
-import React, { useState } from "react";
-import Input from "../../components/Input"; 
-import Button from "../../components/Button"; 
-import { handleRegister, useHandleLoginWithGoogle } from "../../business/authBusiness"; 
+import React, { useEffect } from "react";
+import Input from "../../components/Input";
+import Button from "../../components/Button";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { registerSchema } from "../../schemas/authSchema";
+import { handleRegister, useHandleLoginWithGoogle } from "../../business/authBusiness";
 import { useNavigation } from "../../hooks/useNavigation";
 
 function CreateAccount() {
-  const [name, setName] = useState("");
-  const [birthDate, setBirthDate] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState(null);
   const loginWithGoogle = useHandleLoginWithGoogle();
   const { navigateToLogin } = useNavigation();
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      console.log("Tentando criar conta com:\n* " + email + "\n* " + password);
-      if (!email || !password) {
-        throw new Error("Email e senha são obrigatórios");
-      }
-      const userData = {
-        name,
-        birthDate,
-        email,
-        password
-      }
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(registerSchema),
+  });
 
-      const response = await handleRegister(userData, navigateToLogin);
-      console.log(response);
+  useEffect(() => {
+    if (Object.keys(errors).length > 0) {
+      console.log("Erros de validação:", errors);
+    }
+  }, [errors]);
+
+  const onSubmit = async (data) => {
+    try {
+      console.log("Tentando criar conta com:", data);
+      await handleRegister(data, navigateToLogin);
     } catch (err) {
-      setError(err.message || "Erro ao criar conta");
+      alert(err.message || "Erro ao criar conta");
     }
   };
 
@@ -39,32 +39,32 @@ function CreateAccount() {
       <h1>Criar Conta</h1>
 
       <div>
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit(onSubmit)}>
           <Input
             type="text"
             placeholder="Nome"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
+            error={errors.name?.message}
+            {...register("name")}
           />
           <Input
             type="date"
             placeholder="Data de Nascimento"
-            value={birthDate}
-            onChange={(e) => setBirthDate(e.target.value)}
+            error={errors.birthDate?.message}
+            {...register("birthDate")}
           />
           <Input
             type="email"
             placeholder="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            error={errors.email?.message}
+            {...register("email")}
           />
           <Input
             type="password"
             placeholder="Senha"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            error={errors.password?.message}
+            {...register("password")}
           />
-          {error && <p style={{ color: "red", width: "100%" }}>{error}</p>}{" "}
+
           <Button type="submit">Cadastrar</Button>
         </form>
 

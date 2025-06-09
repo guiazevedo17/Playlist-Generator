@@ -50,7 +50,7 @@
   width: 100%;
 }
 
-.form-account-content > div > form > input {
+.form-account-content > div > form > .input-wrapper {
   margin-bottom: 1rem;
 }
 

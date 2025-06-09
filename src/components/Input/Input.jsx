@@ -1,64 +1,87 @@
-// src/components/Input.jsx
-import React, { useState } from 'react';
-import { InputMask } from '@react-input/mask';
-import { Eye, EyeOff } from 'lucide-react';
-import './Input.css';
+// src/components/Input/Input.jsx
+import React, { useState, forwardRef } from "react";
+import { InputMask } from "@react-input/mask";
+import { CircleAlert, Eye, EyeOff } from "lucide-react";
+import "./Input.css";
 
-const Input = ({ style = 'form', placeholder = '', type = 'text', ...rest }) => {
-  const inputClass = style === 'prompt' ? 'input prompt' : 'input form';
+const Input = forwardRef(
+  (
+    { style = "form", placeholder = "", type = "text", error, ...rest },
+    ref
+  ) => {
+    const inputClass =
+      style === "prompt"
+        ? "input prompt"
+        : "input form" + (error ? " input-error-border" : "");
+    const [showPassword, setShowPassword] = useState(false);
 
-  const [showPassword, setShowPassword] = useState(false);
-
-  if (type === 'date') {
-    return (
-      <InputMask
-        mask="__/__/____"
-        replacement={{ _: /\d/ }}
-        placeholder={placeholder}
-        className={inputClass}
-        {...rest}
-      />
-    );
-  }
-
-  if (style === 'prompt') {
-    return (
-      <textarea
-        placeholder={placeholder}
-        className={inputClass}
-        {...rest}
-      />
-    );
-  }
-
-  if (type === 'password') {
-    return (
-      <div className="input-password-wrapper">
-        <input
-          type={showPassword ? 'text' : 'password'}
-          placeholder={placeholder}
-          className={inputClass}
-          {...rest}
-        />
-        <button
-          type="button"
-          aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
-          onClick={() => setShowPassword((prev) => !prev)}
-        >
-          {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-        </button>
+    const baseInput = (content) => (
+      <div className="input-wrapper">
+        {content}
+        {error && (
+          <div className="error-row">
+            <CircleAlert />
+            <p>{error}</p>
+          </div>
+        )}
       </div>
     );
-  }
 
-  return (
-    <input
-      type={type}
-      placeholder={placeholder}
-      className={inputClass}
-      {...rest}
-    />
-  );
-};
+    if (type === "date") {
+      return baseInput(
+        <InputMask
+          mask="__/__/____"
+          replacement={{ _: /\d/ }}
+          placeholder={placeholder}
+          className={inputClass}
+          ref={ref}
+          {...rest}
+        />
+      );
+    }
+
+    if (style === "prompt") {
+      return baseInput(
+        <textarea
+          placeholder={placeholder}
+          className={inputClass}
+          ref={ref}
+          {...rest}
+        />
+      );
+    }
+
+    if (type === "password") {
+      return baseInput(
+        <div className="input-password-wrapper">
+          <input
+            type={showPassword ? "text" : "password"}
+            placeholder={placeholder}
+            className={inputClass}
+            ref={ref}
+            {...rest}
+          />
+          <button
+            type="button"
+            aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+            onClick={() => setShowPassword((prev) => !prev)}
+          >
+            {showPassword ? <EyeOff /> : <Eye />}
+          </button>
+        </div>
+      );
+    }
+
+    return baseInput(
+      <input
+        type={type}
+        placeholder={placeholder}
+        className={inputClass}
+        ref={ref}
+        {...rest}
+      />
+    );
+  }
+);
 
 export default Input;
