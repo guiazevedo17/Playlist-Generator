@@ -35,10 +35,12 @@ export const sendPromptStream = async (
       if (done) break;
 
       const chunk = decoder.decode(value, { stream: true });
+      console.log("Chunk recebido: ", chunk);
 
       if (!firstChunkHandled) {
         const firstLineEnd = chunk.indexOf("\n");
-        const firstLine = firstLineEnd !== -1 ? chunk.slice(0, firstLineEnd) : chunk;
+        const firstLine =
+          firstLineEnd !== -1 ? chunk.slice(0, firstLineEnd) : chunk;
 
         try {
           const parsed = JSON.parse(firstLine.trim());
@@ -48,20 +50,21 @@ export const sendPromptStream = async (
             detectedChatId = parsed.chat_id;
             if (onChatIdDetected) onChatIdDetected(parsed.chat_id);
 
-            firstChunkHandled = true;
-
-            const remainingChunk = chunk.slice(firstLine.length).trim();
+            const remainingChunk = chunk.slice(firstLineEnd + 1).trim();
             if (remainingChunk) {
               await onDataChunk(remainingChunk);
             }
 
+            firstChunkHandled = true;
             continue;
           }
         } catch (err) {
           console.warn("⚠️ Falha ao interpretar chunk inicial como JSON:", err.message);
+          await onDataChunk(chunk);
         }
 
         firstChunkHandled = true;
+        continue;
       } else {
         await onDataChunk(chunk);
       }
@@ -73,7 +76,6 @@ export const sendPromptStream = async (
     throw error;
   }
 };
-
 
 export const getChatsHistory = async () => {
   try {
