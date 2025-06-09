@@ -37,26 +37,34 @@ export const sendPromptStream = async (
       const chunk = decoder.decode(value, { stream: true });
 
       if (!firstChunkHandled) {
-        const firstLine = chunk.trim().split("\n")[0];
+        const firstLineEnd = chunk.indexOf("\n");
+        const firstLine = firstLineEnd !== -1 ? chunk.slice(0, firstLineEnd) : chunk;
 
         try {
-          const parsed = JSON.parse(firstLine);
+          const parsed = JSON.parse(firstLine.trim());
 
           if (parsed.chat_id) {
             console.log("✅ chat_id detectado:", parsed.chat_id);
             detectedChatId = parsed.chat_id;
             if (onChatIdDetected) onChatIdDetected(parsed.chat_id);
+
             firstChunkHandled = true;
-            continue; // ✅ ignora esse chunk — não manda para a UI
+
+            const remainingChunk = chunk.slice(firstLine.length).trim();
+            if (remainingChunk) {
+              await onDataChunk(remainingChunk);
+            }
+
+            continue;
           }
         } catch (err) {
           console.warn("⚠️ Falha ao interpretar chunk inicial como JSON:", err.message);
         }
 
         firstChunkHandled = true;
+      } else {
+        await onDataChunk(chunk);
       }
-
-      await onDataChunk(chunk); // apenas envia à UI se não for o JSON
     }
 
     return detectedChatId;
