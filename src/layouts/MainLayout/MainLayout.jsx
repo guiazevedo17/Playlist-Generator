@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useSession } from "../../hooks/useSession";
 import { usePlaylist } from "../../hooks/usePlaylist";
 import Header from "../Header";
@@ -18,7 +18,7 @@ const mainVariants = {
 
 const MainLayout = () => {
   const { isAuthenticated } = useSession();
-  const { shouldOpenSidebar } = usePlaylist();
+  const { shouldOpenSidebar, playlists } = usePlaylist();
 
   const [isSidebarOpen, setIsSidebarOpen] = useState(() => {
     return localStorage.getItem("sidebarState") === "true";
@@ -27,6 +27,8 @@ const MainLayout = () => {
   const toggleSidebar = () => {
     setIsSidebarOpen((prev) => !prev);
   };
+
+  const prevPlaylistLength = useRef(playlists.length);
 
   useEffect(() => {
     if (localStorage.getItem("sidebarState")) {
@@ -46,6 +48,25 @@ const MainLayout = () => {
       localStorage.setItem("sidebarState", "true");
     }
   }, [isAuthenticated, shouldOpenSidebar]);
+
+  useEffect(() => {
+    const current = playlists.length;
+    const previous = prevPlaylistLength.current;
+
+    // Se a lista foi esvaziada
+    if (current === 0 && previous > 0) {
+      setIsSidebarOpen(false);
+      localStorage.setItem("sidebarState", "false");
+    }
+
+    // Se acabou de ser criada a primeira playlist
+    if (current === 1 && previous === 0) {
+      setIsSidebarOpen(true);
+      localStorage.setItem("sidebarState", "true");
+    }
+
+    prevPlaylistLength.current = current;
+  }, [playlists]);
 
   return (
     <>
