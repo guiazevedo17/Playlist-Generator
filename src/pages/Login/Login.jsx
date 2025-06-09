@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
 import { handleLogin, useHandleLoginWithGoogle } from "../../business/authBusiness";
@@ -18,6 +18,7 @@ function Login() {
     handleSubmit,
     formState: { errors },
   } = useForm({
+    shouldFocusError: false,
     resolver: zodResolver(loginSchema),
   });
 
@@ -43,7 +44,7 @@ function Login() {
       <h1>Legal que veio curtir com a gente novamente</h1>
 
       <div>
-        <form onSubmit={handleSubmit(onSubmit)}>
+        <form onSubmit={handleSubmit(onSubmit)} noValidate>
           <Input
             type="email"
             placeholder="Email"

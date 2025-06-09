@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
 import { useForm } from "react-hook-form";
@@ -16,6 +16,7 @@ function CreateAccount() {
     handleSubmit,
     formState: { errors },
   } = useForm({
+    shouldFocusError: false,
     resolver: zodResolver(registerSchema),
   });
 
@@ -39,7 +40,7 @@ function CreateAccount() {
       <h1>Criar Conta</h1>
 
       <div>
-        <form onSubmit={handleSubmit(onSubmit)}>
+        <form onSubmit={handleSubmit(onSubmit)} noValidate>
           <Input
             type="text"
             placeholder="Nome"

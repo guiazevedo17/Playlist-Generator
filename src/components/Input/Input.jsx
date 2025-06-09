@@ -1,5 +1,4 @@
-// src/components/Input/Input.jsx
-import React, { useState, forwardRef } from "react";
+import { useState, forwardRef } from "react";
 import { InputMask } from "@react-input/mask";
 import { CircleAlert, Eye, EyeOff } from "lucide-react";
 import "./Input.css";
@@ -29,14 +28,17 @@ const Input = forwardRef(
 
     if (type === "date") {
       return baseInput(
-        <InputMask
-          mask="__/__/____"
-          replacement={{ _: /\d/ }}
-          placeholder={placeholder}
-          className={inputClass}
-          ref={ref}
-          {...rest}
-        />
+        <div className="input-floating-group">
+          <InputMask
+            mask="__/__/____"
+            replacement={{ _: /\d/ }}
+            placeholder=" "
+            className={inputClass}
+            ref={ref}
+            {...rest}
+          />
+          <label className="floating-label">{placeholder}</label>
+        </div>
       );
     }
 
@@ -53,14 +55,15 @@ const Input = forwardRef(
 
     if (type === "password") {
       return baseInput(
-        <div className="input-password-wrapper">
+        <div className="input-password-wrapper input-floating-group">
           <input
             type={showPassword ? "text" : "password"}
-            placeholder={placeholder}
+            placeholder=" "
             className={inputClass}
             ref={ref}
             {...rest}
           />
+          <label className="floating-label">{placeholder}</label>
           <button
             type="button"
             aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
@@ -73,13 +76,16 @@ const Input = forwardRef(
     }
 
     return baseInput(
-      <input
-        type={type}
-        placeholder={placeholder}
-        className={inputClass}
-        ref={ref}
-        {...rest}
-      />
+      <div className="input-floating-group">
+        <input
+          type={type}
+          placeholder=" "
+          className={inputClass}
+          ref={ref}
+          {...rest}
+        />
+        <label className="floating-label">{placeholder}</label>
+      </div>
     );
   }
 );
