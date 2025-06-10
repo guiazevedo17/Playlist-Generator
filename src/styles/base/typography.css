@@ -1,0 +1,33 @@
+:root {
+  --font-title-size: 56px;
+  --font-subtitle-size: 40px;
+  --font-description-size: 24px;
+  --font-text-size: 16px;
+  --font-button-size: 14px;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+}
+
+/* Estilos opcionais para reutilização */
+.title {
+  font-size: var(--font-title-size);
+  font-weight: var(--font-weight-bold);
+}
+
+.subtitle {
+  font-size: var(--font-subtitle-size);
+  font-weight: var(--font-weight-bold);
+}
+
+.description {
+  font-size: var(--font-description-size);
+  font-weight: var(--font-weight-regular);
+  line-height: 50px;
+}
+
+.text {
+  font-size: var(--font-text-size);
+  font-weight: var(--font-weight-medium);
+}

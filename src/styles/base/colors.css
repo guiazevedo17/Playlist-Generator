@@ -1,0 +1,21 @@
+:root {
+  --color-bg: #2F2519;
+  --color-sidebar: #211B16;
+  --color-assistant: #4A3F35;
+  --color-support: #FA7D09;
+  --color-action: #FF4301;
+  --color-secondary-action: #608FDB;
+
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #2F2519;
+
+  --color-error: #DB6062;
+
+  /* Spotify */
+  --spotify-green: #1DB954;
+  --spotify-black: #000000;
+  --spotify-white: #FBFBFB;
+  --spotify-gray: #B3B3B3;
+  --spotify-light-gray: #282828;
+  --spotify-dark-gray: #121212;
+}

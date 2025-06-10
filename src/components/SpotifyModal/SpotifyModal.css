@@ -1,0 +1,88 @@
+.spotify-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+}
+
+.spotify-modal-box {
+  position: relative;
+  width: 30%;
+  height: 40%;
+  background: var(--spotify-light-gray);
+  padding: 2em;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner {
+  width: 100px;
+  height: 100px;
+  border: 6px solid rgba(0, 0, 0, 0.1);
+  border-top: 6px solid var(--spotify-green);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animated-final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  height: 100%;
+}
+
+.spotify-icon {
+  width: 100px;
+  height: 100px;
+}
+
+.open-playlist-button {
+  background-color: var(--spotify-white);
+  color: var(--spotify-green);
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  will-change: opacity, transform;
+}
+
+.open-playlist-button:hover {
+  scale: 1.05;
+}
+
+.close-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: transparent;
+  border: none;
+  color: var(--spotify-white);
+  font-size: 1.4rem;
+  cursor: pointer;
+}

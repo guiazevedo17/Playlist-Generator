@@ -1,0 +1,126 @@
+.input {
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 1rem;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input.form {
+  color: var(--color-text-secondary);
+  background-color: #ffffff;
+}
+
+.input.form:focus{
+  border-color: var(--color-secondary-action);
+}
+
+.input.prompt {
+  width: 100%;
+  color: var(--color-text-primary);
+  background-color: var(--color-assistant);
+  border: 2px solid rgb(90, 78, 67);
+  font-weight: var(--font-weight-medium);
+  height: 150px;
+  resize: none;
+  vertical-align: top;
+  text-align: left;
+  padding: var(--spacing-md);
+  scrollbar-width: none;
+}
+
+.input-password-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: start;
+  align-items: center;
+}
+
+.input-password-wrapper > input {
+  width: 100%;
+}
+
+.input-password-wrapper > button {
+  position: absolute;
+  right: 16px;
+  background-color: transparent;
+  border: none;
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.input-password-wrapper > button > svg {
+  width: 100%;
+  height: 100%;
+  color: var(--color-text-secondary);
+}
+
+.error-row {
+  margin-top: 0.25rem;
+  margin-left: 0.1rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: start;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-error);
+}
+
+.error-row > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.error-row > p {
+  font-size: 0.75rem;
+}
+
+.input-error-border {
+  border-color: var(--color-error) !important;
+  box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.1);
+}
+
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.input-floating-group {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+.input-floating-group > input,
+.input-floating-group > .input-mask,
+.input-floating-group > textarea {
+  width: 100%;
+}
+
+.floating-label {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  color: #888;
+  pointer-events: none;
+  transition: 0.2s ease all;
+  background-color: white;
+}
+
+.input.form:focus + .floating-label,
+.input.form:not(:placeholder-shown) + .floating-label {
+  top: 2px;
+  padding: 0 0.2rem;
+  box-sizing: border-box;
+  font-size: 0.75rem;
+  color: var(--color-secondary-action);
+}

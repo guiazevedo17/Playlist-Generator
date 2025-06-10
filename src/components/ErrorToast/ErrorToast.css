@@ -1,0 +1,33 @@
+.error-toast {
+  max-width: 400px;
+  position: fixed;
+  top: 1rem;
+  left: 37%;
+  transform: translateY(-150%);
+  background-color: var(--color-error);
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 4rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  z-index: 9999;
+}
+
+.error-toast > .error-toast-content {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.error-toast > .error-toast-content > span {
+  flex: 1;
+}
+
+.error-toast-close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 0.8rem;
+  cursor: pointer;
+}

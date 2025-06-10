@@ -1,0 +1,109 @@
+.form-account-header,
+.form-account-header > *,
+.form-account-content {
+  background-color: var(--color-text-primary);
+  color: var(--color-text-secondary);
+}
+
+.form-account-header {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: start;
+  align-items: center;
+  padding: 1rem 2rem;
+  box-sizing: border-box;
+}
+
+.form-account-header > *:hover {
+  cursor: pointer;
+}
+
+.form-account-header > .logo-img {
+  width: 40px;
+  height: 40px;
+  color: var(--color-text-secondary);
+}
+
+.form-account-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.form-account-content > h1 {
+  width: 100%;
+  margin-bottom: 2rem;
+  box-sizing: border-box;
+}
+
+.form-account-content > div {
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.form-account-content > div > form {
+  width: 100%;
+}
+
+.form-account-content > div > form > .input-wrapper {
+  margin-bottom: 1rem;
+}
+
+.form-account-content > div > form > button,  .form-account-content > div > button{
+  width: 100%;
+  height: 40px;
+  font-size: 18px;
+  border-radius: 10px;
+  background-color: var(--color-secondary-action);
+  margin: 2rem auto;
+  box-sizing: border-box;
+}
+.form-account-content > div > button {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  background-color: transparent;
+  color: var(--color-secondary-action);
+  border: 2px solid var(--color-secondary-action);
+}
+
+.form-account-content > div > p > a{
+  color: var(--color-secondary-action);
+}
+
+.form-account-content > div > p > a:hover {
+  text-decoration: underline;
+  opacity: 0.8;
+}
+
+.form-account-content > div > .other-line {
+  width: 100%;
+  margin: 2.5rem 0;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.form-account-content > div > .other-line > p {
+  padding: 0 1rem;
+}
+
+.form-account-content > div > .other-line > .line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-text-secondary);
+}
+
+.form-account-content > div > button > img {
+  width: 20px;
+  height: 20px;
+}

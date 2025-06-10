@@ -1,0 +1,15 @@
+.wave-wrapper {
+  position: absolute;
+  top: 20%;
+  width: 100vw;
+  height: 50vh;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.wave-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0.15;
+}
