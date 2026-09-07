@@ -1,5 +1,45 @@
 # 🎵 Playlist Generator — Front-End
 
+<p align="center"><b>Português</b> · <a href="README.en.md">English</a></p>
+
+## 📸 Preview
+
+### Telas
+
+| Boas-vindas | Conversa sobre o humor |
+|:--:|:--:|
+| ![Card de boas-vindas sobre a tela inicial](docs/screenshots/01-welcome.png) | ![Chat interpretando o humor do usuário](docs/screenshots/02-chat-humor.png) |
+| Card de entrada com login, cadastro ou uso como convidado. | A IA interpreta o humor descrito e explica as escolhas musicais. |
+
+| Playlist gerada | Histórico na Sidebar |
+|:--:|:--:|
+| ![Card da playlist gerada com botão de exportar](docs/screenshots/03-playlist-gerada.png) | ![Sidebar com o histórico de playlists](docs/screenshots/04-sidebar-historico.png) |
+| A lista numerada vira um card com ação de exportar para o Spotify. | Playlists anteriores ficam acessíveis pela Sidebar. |
+
+### Animações
+
+**Onda sonora da tela inicial** — SVG gerado por `requestAnimationFrame`, com interpolação suave entre alvos aleatórios.
+
+![Onda sonora animada na tela inicial](docs/demos/01-onda-sonora.gif)
+
+**Transição para o chat** — o campo de prompt é compartilhado entre os dois estados (`layoutId` do Framer Motion) e migra para o rodapé quando a conversa começa.
+
+![Transição da tela inicial para o chat](docs/demos/02-transicao-chat.gif)
+
+**Resposta em streaming** — a resposta é lida como `ReadableStream` e renderizada por chunks, conforme chega do backend.
+
+![Resposta da IA sendo construída por chunks](docs/demos/03-streaming-chunks.gif)
+
+**Exportação para o Spotify** — spinner durante a criação da playlist e revelação animada do link final.
+
+![Exportação da playlist para o Spotify](docs/demos/04-export-spotify.gif)
+
+**Sidebar** — abertura e fechamento com deslocamento coordenado do header e do conteúdo principal.
+
+![Sidebar abrindo e fechando](docs/demos/05-sidebar.gif)
+
+---
+
 ## 📌 Contextualização
 
 Este repositório faz parte do projeto acadêmico **Playlist Generator**, desenvolvido como parte da disciplina de Projeto Integrador V do curso de Engenharia de Software da PUC Campinas.\
